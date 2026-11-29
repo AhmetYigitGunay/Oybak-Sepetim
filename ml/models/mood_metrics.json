@@ -1,0 +1,60 @@
+{
+  "model_name": "TF-IDF + LogisticRegression Mood Classifier (v1)",
+  "dataset_size": 425,
+  "train_size": 340,
+  "test_size": 85,
+  "macro_f1": 1.0,
+  "target_f1": 0.7,
+  "passed_target": true,
+  "classes": [
+    "enerjik",
+    "mutlu",
+    "stresli",
+    "uzgun",
+    "yorgun"
+  ],
+  "confusion_matrix": [
+    [
+      17,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      17,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      17,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      17,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      17
+    ]
+  ],
+  "per_class_f1": {
+    "enerjik": 1.0,
+    "mutlu": 1.0,
+    "stresli": 1.0,
+    "uzgun": 1.0,
+    "yorgun": 1.0
+  }
+}

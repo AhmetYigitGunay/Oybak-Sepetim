@@ -1,0 +1,19 @@
+name: Weekly Market Price ETL
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  scrape-clean-match:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Market & Recipe ETL Pipeline
+        run: python data_pipeline/run_pipeline.py

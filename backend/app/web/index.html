@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TarifimCepte — Akıllı Tarif, Bütçe & Adım Adım Rehber</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="workspace-shell" id="workspaceShell">
+    <!-- SOL / MERKEZ: MOBİL UYGULAMA ÖNİZLEME ÇERÇEVESİ -->
+    <div class="phone-stage">
+      <div class="stage-toolbar">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <strong>TarifimCepte</strong>
+          <span class="badge-subtle">Şube 1 · Grup 5</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="ghost-btn" id="toggleFrameBtn" title="Telefon Çerçevesi / Tam Ekran">📱 Görünüm Değiştir</button>
+          <a class="swagger-btn" href="/docs" target="_blank" rel="noopener">⚡ Swagger API (/docs)</a>
+        </div>
+      </div>
+
+      <div class="phone-device" id="phoneDevice">
+        <div class="phone-notch">
+          <span id="clockText">12:30</span>
+          <div class="notch-pill"></div>
+          <span>5G 🔋</span>
+        </div>
+
+        <!-- ÜST UYGULAMA BAŞLIĞI -->
+        <header class="app-header">
+          <div>
+            <h1 class="app-title">🍲 TarifimCepte</h1>
+            <p class="app-subtitle" id="headerUserSubtitle">Akıllı Mutfak & Market Asistanı</p>
+          </div>
+          <button class="icon-btn hidden" id="logoutBtn" title="Çıkış Yap">Çıkış</button>
+        </header>
+
+        <!-- ANA EKRAN İÇERİĞİ -->
+        <main class="app-screen" id="appScreen">
+          <!-- 1. GİRİŞ / KAYIT EKRANI (Onur Oybak) -->
+          <section id="screen-auth" class="screen-view active">
+            <div class="hero-card">
+              <div class="hero-emoji">🧑‍🍳</div>
+              <h2>Mutfağındaki Malzemeyle Ruh Haline Göre Pişir!</h2>
+              <p>Alerjen korumalı kural filtresi, market fiyatlarıyla bütçe hesabı ve interaktif adım adım pişirme rehberi.</p>
+              <button class="primary-btn full-btn accent-glow" id="quickDemoLoginBtn">
+                🚀 Tek Tıkla Demo Girişi (Ahmet Yiğit Günay)
+              </button>
+            </div>
+
+            <div class="segmented-tabs">
+              <button class="seg-tab active" data-auth-tab="login">Giriş Yap</button>
+              <button class="seg-tab" data-auth-tab="register">Yeni Kayıt</button>
+            </div>
+
+            <form id="loginForm" class="card-form">
+              <label>E-posta Adresi</label>
+              <input type="email" id="loginEmail" value="demo@tarifimcepte.com" required />
+              <label>Parola</label>
+              <input type="password" id="loginPassword" value="Demo1234!" required />
+              <button type="submit" class="primary-btn full-btn">JWT Oturumu Aç</button>
+            </form>
+
+            <form id="registerForm" class="card-form hidden">
+              <label>Ad Soyad</label>
+              <input type="text" id="regName" placeholder="Örn: Ali Efe Ayhan" required />
+              <label>E-posta Adresi</label>
+              <input type="email" id="regEmail" placeholder="ornek@ogrenci.edu.tr" required />
+              <label>Parola (en az 6 karakter)</label>
+              <input type="password" id="regPassword" placeholder="••••••" required />
+              <button type="submit" class="primary-btn full-btn">Kayıt Ol ve Ankete Başla</button>
+            </form>
+          </section>
+
+          <!-- 2. YAPAY ZEKA TARİF ÖNERİ EKRANI (Ali Efe Ayhan) -->
+          <section id="screen-recommend" class="screen-view">
+            <div class="section-card">
+              <div class="card-head">
+                <h3>🧺 Evdeki Malzemeler</h3>
+                <button class="text-btn" id="clearPantryBtn">Temizle</button>
+              </div>
+              <div class="chip-input-row">
+                <input type="text" id="ingInput" list="ingAutocomplete" placeholder="Malzeme ekle (ör. yumurta, domates)..." />
+                <datalist id="ingAutocomplete"></datalist>
+                <button type="button" class="secondary-btn" id="addIngBtn">Ekle</button>
+              </div>
+              <div class="selected-chips" id="selectedIngredients"></div>
+              <div class="quick-picks">
+                <span class="tiny-label">Hızlı ekle:</span>
+                <div id="quickIngredientButtons" class="quick-chip-wrap"></div>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <h3>🎯 Çalışma Modu & Bütçe</h3>
+              <div class="mode-grid">
+                <button type="button" class="mode-card active" data-mode="1">
+                  <strong>Mod 1 · Evdekiler</strong>
+                  <span>Eksik zorunlu malzeme = 0</span>
+                </button>
+                <button type="button" class="mode-card" data-mode="2">
+                  <strong>Mod 2 · +1–2 Ek Malzeme</strong>
+                  <span>Market bütçene göre tamamla</span>
+                </button>
+              </div>
+              <div id="budgetInputBox" class="budget-box hidden">
+                <div class="budget-row">
+                  <label for="budgetInput">Maksimum Ek Bütçe (₺):</label>
+                  <input type="number" id="budgetInput" value="60" min="5" step="5" />
+                </div>
+                <small>Ahmet'in /budget servisi ile eksik malzemelerin toplam maliyeti bu bakiyeyi aşamaz.</small>
+              </div>
+            </div>
+
+            <div class="section-card">
+              <h3>🎭 Şu Anki Ruh Halin</h3>
+              <div class="mood-selector" id="moodSelector">
+                <button type="button" class="mood-btn active" data-mood="mutlu">😊<span>Mutlu</span></button>
+                <button type="button" class="mood-btn" data-mood="uzgun">😔<span>Üzgün</span></button>
+                <button type="button" class="mood-btn" data-mood="stresli">😫<span>Stresli</span></button>
+                <button type="button" class="mood-btn" data-mood="yorgun">😴<span>Yorgun</span></button>
+                <button type="button" class="mood-btn" data-mood="enerjik">⚡<span>Enerjik</span></button>
+              </div>
+              <button type="button" class="primary-btn full-btn mt-10" id="runRecommendBtn">
+                ✨ Bana En Uygun 5 Tarifi Öner
+              </button>
+            </div>
+
+            <div id="recommendationSummary" class="filter-banner hidden"></div>
+            <div id="recommendationResults" class="results-stack"></div>
+          </section>
+
+          <!-- 3. TARİFLER & ADIM ADIM PİŞİRME REHBERİ (Yunus Emre Çatakkaya) -->
+          <section id="screen-cooking" class="screen-view">
+            <!-- Aktif Pişirme Oturumu Kutusu -->
+            <div id="activeSessionPanel" class="section-card highlight-border hidden">
+              <div class="card-head">
+                <div>
+                  <span class="pill-tag">👨‍🍳 Canlı Adım Adım Rehber</span>
+                  <h3 id="sessionRecipeTitle" class="mt-4">Tarif Başlığı</h3>
+                </div>
+                <button class="text-btn" id="closeSessionBtn">Listeye Dön</button>
+              </div>
+
+              <div class="progress-wrap">
+                <div class="progress-labels">
+                  <span id="stepCounterText">Adım 1 / 4</span>
+                  <span id="llmSourceBadge" class="badge-mini">AI Rehber</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="stepProgressFill"></div></div>
+              </div>
+
+              <div class="narration-box">
+                <p id="stepFriendlyText"></p>
+                <div id="stepTipBox" class="tip-callout hidden"></div>
+              </div>
+
+              <!-- Adım Zamanlayıcısı -->
+              <div id="timerWidget" class="timer-widget hidden">
+                <div class="timer-display" id="timerDisplay">05:00</div>
+                <div class="timer-controls">
+                  <button type="button" class="secondary-btn" id="timerToggleBtn">▶ Başlat</button>
+                  <button type="button" class="ghost-btn" id="timerResetBtn">↺ Sıfırla</button>
+                </div>
+              </div>
+
+              <div class="step-nav-btns">
+                <button type="button" class="secondary-btn" id="prevStepBtn">← Önceki</button>
+                <button type="button" class="primary-btn" id="nextStepBtn">Sonraki Adım →</button>
+              </div>
+
+              <!-- Şefe Soru Sor (LLM /ask) -->
+              <div class="ask-chef-box">
+                <h4>💬 Bu Adım Hakkında Soru Sor</h4>
+                <div class="quick-q-chips">
+                  <button type="button" class="q-chip" data-q="Tereyağı yerine ne kullanabilirim?">Tereyağı yerine ne olur?</button>
+                  <button type="button" class="q-chip" data-q="Bu adım kaç dakika pişmeli?">Kaç dk pişmeli?</button>
+                  <button type="button" class="q-chip" data-q="Ateş ayarı nasıl olmalı?">Ateş ayarı?</button>
+                </div>
+                <div class="chip-input-row mt-6">
+                  <input type="text" id="askChefInput" placeholder="Örn: Yoğurt kesilmesin diye ne yapmalıyım?" />
+                  <button type="button" class="primary-btn" id="askChefBtn">Sor</button>
+                </div>
+                <div id="qaHistoryList" class="qa-list"></div>
+              </div>
+            </div>
+
+            <!-- Tarif Detay Modalı / Görünümü -->
+            <div id="recipeDetailPanel" class="section-card hidden"></div>
+
+            <!-- Tüm Tarifler Listesi -->
+            <div id="allRecipesCatalog">
+              <div class="section-card">
+                <h3>📖 Onaylı Tarif Kataloğu</h3>
+                <input type="text" id="recipeSearchInput" placeholder="Tarif veya kategori ara (ör. çorba, makarna)..." />
+              </div>
+              <div id="allRecipesList" class="results-stack"></div>
+            </div>
+          </section>
+
+          <!-- 4. MARKET & BÜTÇE EKRANI (Ahmet Yiğit Günay) -->
+          <section id="screen-market" class="screen-view">
+            <div class="section-card">
+              <h3>🛒 Market Ortalama Fiyat Arama</h3>
+              <p class="muted-text">Migros, A101 ve CarrefourSA verilerinden birim normalize edilmiş (₺/kg, ₺/l, ₺/adet) güncel fiyatlar.</p>
+              <div class="chip-input-row mt-6">
+                <input type="text" id="marketSearchInput" placeholder="Ürün ara (ör. süt, tavuk, makarna, salça)..." />
+                <button type="button" class="primary-btn" id="marketSearchBtn">Ara</button>
+              </div>
+            </div>
+
+            <!-- Hızlı Bütçe Hesaplayıcı -->
+            <div class="section-card">
+              <div class="card-head">
+                <h3>💰 Eksik Sepet & Bütçe Tahmini</h3>
+                <button type="button" class="text-btn" id="clearBudgetCartBtn">Temizle</button>
+              </div>
+              <div id="budgetCartItems" class="mini-cart-list">
+                <span class="muted-text">Aşağıdaki market listesinden "+ Sepete Ekle" ile maliyet testi yapabilirsiniz.</span>
+              </div>
+              <div class="budget-row mt-6">
+                <label>Bütçem (₺):</label>
+                <input type="number" id="marketBudgetLimit" value="120" min="10" step="10" />
+                <button type="button" class="secondary-btn" id="calcBudgetBtn">Hesapla</button>
+              </div>
+              <div id="budgetEstimateOutput" class="budget-result hidden"></div>
+            </div>
+
+            <div id="marketResultsList" class="results-stack"></div>
+          </section>
+
+          <!-- 5. PROFİL, AÇILIŞ ANKETİ & KARA LİSTE EKRANI (Onur Oybak) -->
+          <section id="screen-profile" class="screen-view">
+            <div class="section-card">
+              <h3>🚫 Kara Liste & Alerjen Güvenliği</h3>
+              <p class="muted-text">Buraya eklenen malzeme ve alerjenler deterministik kural filtresi (A) ile %100 kesin elenir.</p>
+              <div class="blacklist-form">
+                <select id="blIngredientSelect">
+                  <option value="">-- Malzeme Seçin (veya aşağıdan alerjen) --</option>
+                </select>
+                <div class="two-col">
+                  <select id="blAllergenSelect">
+                    <option value="">-- Genel Alerjen Etiketi (Opsiyonel) --</option>
+                    <option value="laktoz">Laktoz / Süt Ürünleri</option>
+                    <option value="gluten">Gluten / Buğday</option>
+                    <option value="fıstık">Yer Fıstığı</option>
+                    <option value="kuruyemiş">Tüm Kuruyemişler</option>
+                    <option value="yumurta">Yumurta</option>
+                    <option value="balık">Balık & Deniz Ürünü</option>
+                    <option value="susam">Susam / Tahin</option>
+                  </select>
+                  <select id="blReasonSelect">
+                    <option value="alerji">🚨 Alerji</option>
+                    <option value="sevmeme">🙅 Sevmeme</option>
+                  </select>
+                </div>
+                <button type="button" class="primary-btn full-btn" id="addBlacklistBtn">Kara Listeye Ekle</button>
+              </div>
+              <div id="blacklistItemsContainer" class="bl-list mt-10"></div>
+            </div>
+
+            <div class="section-card">
+              <h3>📋 Duygu–Yemek Açılış Anketi</h3>
+              <p class="muted-text">Ruh halinize göre sevdiğiniz kategorileri işaretleyin; AI sıralama modeli (B2) puanlamada kullanır.</p>
+              <div id="surveyQuestionsContainer" class="survey-stack"></div>
+              <button type="button" class="primary-btn full-btn mt-10" id="saveSurveyBtn">Anket Tercihlerimi Kaydet</button>
+            </div>
+          </section>
+        </main>
+
+        <!-- ALT GEZİNME ÇUBUĞU (Flutter BottomNavigationBar eşdeğeri) -->
+        <nav class="bottom-nav hidden" id="bottomNav">
+          <button class="nav-item active" data-target="screen-recommend">
+            <span class="nav-icon">✨</span><span>Öneri AI</span>
+          </button>
+          <button class="nav-item" data-target="screen-cooking">
+            <span class="nav-icon">👨‍🍳</span><span>Rehber</span>
+          </button>
+          <button class="nav-item" data-target="screen-market">
+            <span class="nav-icon">🛒</span><span>Market</span>
+          </button>
+          <button class="nav-item" data-target="screen-profile">
+            <span class="nav-icon">🛡️</span><span>Profil</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- SAĞ PANEL: MİMARİ DURUM, ML METRİKLERİ & CANLI API GÜNLÜĞÜ -->
+    <aside class="inspector-panel" id="inspectorPanel">
+      <div class="inspector-card">
+        <h2>📐 Sistem Mimarisi & Durum</h2>
+        <p class="muted-text">Visual Studio F5 Çalışma Ortamı · FastAPI + SQLAlchemy 2 + scikit-learn + LLM Rehber</p>
+        <div class="quick-links-grid">
+          <a href="/docs" target="_blank" class="link-tile">📘 Swagger UI<span> Etkileşimli REST Testi</span></a>
+          <a href="/redoc" target="_blank" class="link-tile">📄 ReDoc<span> API Sözleşmesi</span></a>
+          <a href="/openapi.json" target="_blank" class="link-tile">⚙️ OpenAPI JSON<span> Şema Çıktısı</span></a>
+          <a href="/health" target="_blank" class="link-tile">💚 Sistem Sağlığı<span> Model & DB Kontrolü</span></a>
+        </div>
+      </div>
+
+      <div class="inspector-card">
+        <h3>🧠 Yapay Zeka Değerlendirme Metrikleri</h3>
+        <div id="mlMetricsBox" class="metrics-grid">
+          <div class="metric-tile"><span>Yükleniyor...</span></div>
+        </div>
+      </div>
+
+      <div class="inspector-card">
+        <h3>👥 Dikey Dilim (Vertical Slice) Ekibi</h3>
+        <ul class="team-list">
+          <li><span class="dot blue"></span><strong>Ahmet Yiğit Günay:</strong> Market Botları, IQR Temizleme, Eşleştirme, Bütçe & Market</li>
+          <li><span class="dot green"></span><strong>Ali Efe Ayhan:</strong> Duygu Sınıflandırıcı, Sıralama Modeli, /recommendations</li>
+          <li><span class="dot orange"></span><strong>Onur Oybak:</strong> Çekirdek DB, JWT Auth, Anket, Kara Liste, Kural Filtresi (A)</li>
+          <li><span class="dot purple"></span><strong>Yunus Emre Çatakkaya:</strong> Tarif Verisi, Gemma QLoRA LLM, Adım Adım Rehber</li>
+        </ul>
+      </div>
+
+      <div class="inspector-card log-card">
+        <div class="card-head">
+          <h3>📡 Canlı REST API Trafiği</h3>
+          <button class="text-btn" id="clearLogsBtn">Temizle</button>
+        </div>
+        <div id="apiLogStream" class="api-log-stream"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

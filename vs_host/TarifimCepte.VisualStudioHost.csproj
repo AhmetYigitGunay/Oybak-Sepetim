@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TarifimCepte.VisualStudioHost</AssemblyName>
+    <RootNamespace>TarifimCepte.VisualStudioHost</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Visual Studio Çözüm Gezgini (Solution Explorer) içinde tüm monorepo katmanlarını göster -->
+  <ItemGroup>
+    <None Include="..\backend\**\*"
+          Exclude="..\backend\**\__pycache__\**\*;..\backend\**\*.pyc;..\backend\**\*.db;..\backend\.pytest_cache\**\*"
+          Link="1_Backend_FastAPI\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\mobile\**\*"
+          Exclude="..\mobile\.dart_tool\**\*;..\mobile\build\**\*"
+          Link="2_Mobile_Flutter\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\data_pipeline\**\*"
+          Exclude="..\data_pipeline\**\__pycache__\**\*;..\data_pipeline\**\*.pyc"
+          Link="3_Data_Pipeline\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\ml\**\*"
+          Exclude="..\ml\**\__pycache__\**\*;..\ml\**\*.pyc"
+          Link="4_ML_Models\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\docs\**\*"
+          Link="5_Docs_OpenAPI\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\README.md" Link="README.md" />
+    <None Include="..\.env.example" Link=".env.example" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,1621 @@
+openapi: 3.1.0
+info:
+  title: TarifimCepte API
+  description: İleri Programlama Ders Projesi (Şube 1 Grup 5) — Kural Tabanlı Alerjen
+    Filtresi, Ruh Hali & Sıralama Yapay Zekası, Market Ortalama Fiyat/Bütçe Servisi
+    ve Adım Adım Pişirme Rehberi REST API'si.
+  version: 1.0.0
+paths:
+  /auth/register:
+    post:
+      tags:
+      - Auth & Profil (Onur)
+      summary: Register User
+      operationId: register_user_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /auth/login:
+    post:
+      tags:
+      - Auth & Profil (Onur)
+      summary: Login User
+      operationId: login_user_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /users/me:
+    get:
+      tags:
+      - Auth & Profil (Onur)
+      summary: Get Me
+      operationId: get_me_users_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfileResponse'
+      security:
+      - HTTPBearer: []
+  /survey/questions:
+    get:
+      tags:
+      - Anket (Onur)
+      summary: List Survey Questions
+      operationId: list_survey_questions_survey_questions_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/SurveyQuestionOut'
+                type: array
+                title: Response List Survey Questions Survey Questions Get
+  /survey:
+    get:
+      tags:
+      - Anket (Onur)
+      summary: Get My Survey Answers
+      operationId: get_my_survey_answers_survey_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/SurveyAnswerOut'
+                type: array
+                title: Response Get My Survey Answers Survey Get
+      security:
+      - HTTPBearer: []
+    post:
+      tags:
+      - Anket (Onur)
+      summary: Save Survey Answers
+      operationId: save_survey_answers_survey_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SurveySubmissionRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/SurveyAnswerOut'
+                type: array
+                title: Response Save Survey Answers Survey Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /blacklist:
+    get:
+      tags:
+      - Kara Liste & Alerji (Onur)
+      summary: List Blacklist
+      operationId: list_blacklist_blacklist_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/BlacklistItemOut'
+                type: array
+                title: Response List Blacklist Blacklist Get
+      security:
+      - HTTPBearer: []
+    post:
+      tags:
+      - Kara Liste & Alerji (Onur)
+      summary: Add Blacklist Item
+      operationId: add_blacklist_item_blacklist_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlacklistCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlacklistItemOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /blacklist/{item_id}:
+    delete:
+      tags:
+      - Kara Liste & Alerji (Onur)
+      summary: Delete Blacklist Item
+      operationId: delete_blacklist_item_blacklist__item_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Item Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /market/ingredients:
+    get:
+      tags:
+      - Market & Bütçe (Ahmet)
+      summary: List All Ingredients With Prices
+      operationId: list_all_ingredients_with_prices_market_ingredients_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/IngredientPriceOut'
+                type: array
+                title: Response List All Ingredients With Prices Market Ingredients
+                  Get
+  /market/search:
+    get:
+      tags:
+      - Market & Bütçe (Ahmet)
+      summary: Search Market Prices
+      operationId: search_market_prices_market_search_get
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          description: Aranacak ürün veya malzeme adı (ör. süt, makarna, tavuk)
+          default: ''
+          title: Q
+        description: Aranacak ürün veya malzeme adı (ör. süt, makarna, tavuk)
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarketSearchResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /market/ingredients/{ingredient_id}/price:
+    get:
+      tags:
+      - Market & Bütçe (Ahmet)
+      summary: Get Ingredient Price Detail
+      operationId: get_ingredient_price_detail_market_ingredients__ingredient_id__price_get
+      parameters:
+      - name: ingredient_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Ingredient Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngredientPriceOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /budget/estimate:
+    post:
+      tags:
+      - Market & Bütçe (Ahmet)
+      summary: Post Budget Estimate
+      operationId: post_budget_estimate_budget_estimate_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BudgetEstimateRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BudgetEstimateResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /recommendations:
+    post:
+      tags:
+      - Öneri Motoru (Ali Efe)
+      summary: Create Recommendations
+      operationId: create_recommendations_recommendations_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /recommendations/{log_id}/feedback:
+    post:
+      tags:
+      - Öneri Motoru (Ali Efe)
+      summary: Submit Recommendation Feedback
+      operationId: submit_recommendation_feedback_recommendations__log_id__feedback_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: log_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Log Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationFeedbackRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationFeedbackResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /recommendations/metrics:
+    get:
+      tags:
+      - Öneri Motoru (Ali Efe)
+      summary: Get Ml Evaluation Metrics
+      operationId: get_ml_evaluation_metrics_recommendations_metrics_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Get Ml Evaluation Metrics Recommendations Metrics
+                  Get
+  /recipes:
+    get:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: List Recipes
+      operationId: list_recipes_recipes_get
+      parameters:
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: Q
+      - name: category
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Category
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RecipeDetailOut'
+                title: Response List Recipes Recipes Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /recipes/{recipe_id}:
+    get:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: Get Recipe Detail
+      operationId: get_recipe_detail_recipes__recipe_id__get
+      parameters:
+      - name: recipe_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Recipe Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeDetailOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /cooking-sessions:
+    post:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: Start Cooking Session
+      operationId: start_cooking_session_cooking_sessions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CookingSessionStartRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CookingStepGuideOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /cooking-sessions/{session_id}:
+    get:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: Get Cooking Session
+      operationId: get_cooking_session_cooking_sessions__session_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CookingStepGuideOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /cooking-sessions/{session_id}/next:
+    post:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: Next Cooking Step
+      operationId: next_cooking_step_cooking_sessions__session_id__next_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CookingStepGuideOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /cooking-sessions/{session_id}/prev:
+    post:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: Prev Cooking Step
+      operationId: prev_cooking_step_cooking_sessions__session_id__prev_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Session Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CookingStepGuideOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /cooking-sessions/{session_id}/ask:
+    post:
+      tags:
+      - Tarif & Adım Adım Rehber (Yunus Emre)
+      summary: Ask In Cooking Session
+      operationId: ask_in_cooking_session_cooking_sessions__session_id__ask_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Session Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CookingAskRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CookingAskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /health:
+    get:
+      tags:
+      - Sistem
+      summary: Health Check
+      operationId: health_check_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+components:
+  schemas:
+    AuthTokenResponse:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          title: Token Type
+          default: bearer
+        user:
+          $ref: '#/components/schemas/UserProfileResponse'
+      type: object
+      required:
+      - access_token
+      - user
+      title: AuthTokenResponse
+    BlacklistCreateRequest:
+      properties:
+        ingredient_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Ingredient Id
+        recipe_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Recipe Id
+        allergen_tag:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Allergen Tag
+        reason:
+          type: string
+          enum:
+          - alerji
+          - sevmeme
+          title: Reason
+          default: alerji
+      type: object
+      title: BlacklistCreateRequest
+    BlacklistItemOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        ingredient_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Ingredient Id
+        ingredient_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ingredient Name
+        recipe_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Recipe Id
+        recipe_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Recipe Title
+        allergen_tag:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Allergen Tag
+        reason:
+          type: string
+          title: Reason
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - reason
+      - created_at
+      title: BlacklistItemOut
+    BudgetEstimateRequest:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/BudgetItemRequest'
+          type: array
+          title: Items
+        budget_tl:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Budget Tl
+      type: object
+      required:
+      - items
+      title: BudgetEstimateRequest
+    BudgetEstimateResponse:
+      properties:
+        lines:
+          items:
+            $ref: '#/components/schemas/BudgetLineOut'
+          type: array
+          title: Lines
+        total_estimated_cost_tl:
+          type: number
+          title: Total Estimated Cost Tl
+        package_purchase_total_tl:
+          type: number
+          title: Package Purchase Total Tl
+        budget_tl:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Budget Tl
+        within_budget:
+          type: boolean
+          title: Within Budget
+        remaining_budget_tl:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Remaining Budget Tl
+      type: object
+      required:
+      - lines
+      - total_estimated_cost_tl
+      - package_purchase_total_tl
+      - within_budget
+      title: BudgetEstimateResponse
+    BudgetItemRequest:
+      properties:
+        ingredient_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Ingredient Id
+        ingredient_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ingredient Name
+        quantity:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Quantity
+          default: 1.0
+        unit:
+          type: string
+          title: Unit
+          default: adet
+      type: object
+      title: BudgetItemRequest
+    BudgetLineOut:
+      properties:
+        ingredient_id:
+          type: integer
+          title: Ingredient Id
+        ingredient_name:
+          type: string
+          title: Ingredient Name
+        requested_quantity:
+          type: number
+          title: Requested Quantity
+        requested_unit:
+          type: string
+          title: Requested Unit
+        normalized_quantity:
+          type: number
+          title: Normalized Quantity
+        standard_unit:
+          type: string
+          title: Standard Unit
+        avg_unit_price:
+          type: number
+          title: Avg Unit Price
+        estimated_cost_tl:
+          type: number
+          title: Estimated Cost Tl
+        cheapest_market:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Cheapest Market
+        cheapest_package_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Cheapest Package Name
+        cheapest_package_price:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Cheapest Package Price
+      type: object
+      required:
+      - ingredient_id
+      - ingredient_name
+      - requested_quantity
+      - requested_unit
+      - normalized_quantity
+      - standard_unit
+      - avg_unit_price
+      - estimated_cost_tl
+      title: BudgetLineOut
+    CookingAskRequest:
+      properties:
+        question:
+          type: string
+          maxLength: 400
+          minLength: 2
+          title: Question
+      type: object
+      required:
+      - question
+      title: CookingAskRequest
+    CookingAskResponse:
+      properties:
+        session_id:
+          type: integer
+          title: Session Id
+        step_no:
+          type: integer
+          title: Step No
+        question:
+          type: string
+          title: Question
+        answer:
+          type: string
+          title: Answer
+        safety_filtered:
+          type: boolean
+          title: Safety Filtered
+          default: false
+        llm_source:
+          type: string
+          title: Llm Source
+      type: object
+      required:
+      - session_id
+      - step_no
+      - question
+      - answer
+      - llm_source
+      title: CookingAskResponse
+    CookingSessionStartRequest:
+      properties:
+        recipe_id:
+          type: integer
+          title: Recipe Id
+      type: object
+      required:
+      - recipe_id
+      title: CookingSessionStartRequest
+    CookingStepGuideOut:
+      properties:
+        session_id:
+          type: integer
+          title: Session Id
+        recipe_id:
+          type: integer
+          title: Recipe Id
+        recipe_title:
+          type: string
+          title: Recipe Title
+        current_step:
+          type: integer
+          title: Current Step
+        total_steps:
+          type: integer
+          title: Total Steps
+        status:
+          type: string
+          title: Status
+        raw_instruction:
+          type: string
+          title: Raw Instruction
+        friendly_narration:
+          type: string
+          title: Friendly Narration
+        chef_tip:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Chef Tip
+        timer_sec:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Timer Sec
+        llm_source:
+          type: string
+          title: Llm Source
+        qa_history:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Qa History
+      type: object
+      required:
+      - session_id
+      - recipe_id
+      - recipe_title
+      - current_step
+      - total_steps
+      - status
+      - raw_instruction
+      - friendly_narration
+      - llm_source
+      title: CookingStepGuideOut
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    IngredientPriceOut:
+      properties:
+        ingredient_id:
+          type: integer
+          title: Ingredient Id
+        ingredient_name:
+          type: string
+          title: Ingredient Name
+        canonical:
+          type: string
+          title: Canonical
+        category:
+          type: string
+          title: Category
+        unit:
+          type: string
+          title: Unit
+        avg_unit_price:
+          type: number
+          title: Avg Unit Price
+        min_unit_price:
+          type: number
+          title: Min Unit Price
+        max_unit_price:
+          type: number
+          title: Max Unit Price
+        sample_count:
+          type: integer
+          title: Sample Count
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        offers:
+          items:
+            $ref: '#/components/schemas/MarketOfferOut'
+          type: array
+          title: Offers
+      type: object
+      required:
+      - ingredient_id
+      - ingredient_name
+      - canonical
+      - category
+      - unit
+      - avg_unit_price
+      - min_unit_price
+      - max_unit_price
+      - sample_count
+      - updated_at
+      title: IngredientPriceOut
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
+    MarketOfferOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        market_name:
+          type: string
+          title: Market Name
+        market_badge:
+          type: string
+          title: Market Badge
+        raw_name:
+          type: string
+          title: Raw Name
+        package_price:
+          type: number
+          title: Package Price
+        unit_size:
+          type: string
+          title: Unit Size
+        normalized_unit_price:
+          type: number
+          title: Normalized Unit Price
+        normalized_unit:
+          type: string
+          title: Normalized Unit
+        match_confidence:
+          type: number
+          title: Match Confidence
+        scraped_at:
+          type: string
+          format: date-time
+          title: Scraped At
+      type: object
+      required:
+      - id
+      - market_name
+      - market_badge
+      - raw_name
+      - package_price
+      - unit_size
+      - normalized_unit_price
+      - normalized_unit
+      - match_confidence
+      - scraped_at
+      title: MarketOfferOut
+    MarketSearchResponse:
+      properties:
+        query:
+          type: string
+          title: Query
+        total_count:
+          type: integer
+          title: Total Count
+        items:
+          items:
+            $ref: '#/components/schemas/IngredientPriceOut'
+          type: array
+          title: Items
+      type: object
+      required:
+      - query
+      - total_count
+      - items
+      title: MarketSearchResponse
+    MissingIngredientCostOut:
+      properties:
+        ingredient_id:
+          type: integer
+          title: Ingredient Id
+        name:
+          type: string
+          title: Name
+        quantity:
+          type: number
+          title: Quantity
+        unit:
+          type: string
+          title: Unit
+        estimated_cost_tl:
+          type: number
+          title: Estimated Cost Tl
+        cheapest_market:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Cheapest Market
+        cheapest_product:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Cheapest Product
+        package_price_tl:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Package Price Tl
+      type: object
+      required:
+      - ingredient_id
+      - name
+      - quantity
+      - unit
+      - estimated_cost_tl
+      title: MissingIngredientCostOut
+    MoodScoreOut:
+      properties:
+        mood:
+          type: string
+          title: Mood
+        score:
+          type: number
+          title: Score
+        source:
+          type: string
+          title: Source
+      type: object
+      required:
+      - mood
+      - score
+      - source
+      title: MoodScoreOut
+    RecipeDetailOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        title:
+          type: string
+          title: Title
+        category:
+          type: string
+          title: Category
+        description:
+          type: string
+          title: Description
+        servings:
+          type: integer
+          title: Servings
+        prep_min:
+          type: integer
+          title: Prep Min
+        difficulty:
+          type: string
+          title: Difficulty
+        calories:
+          type: integer
+          title: Calories
+        image_emoji:
+          type: string
+          title: Image Emoji
+        source_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Source Url
+        ingredients:
+          items:
+            $ref: '#/components/schemas/RecipeIngredientOut'
+          type: array
+          title: Ingredients
+        steps:
+          items:
+            $ref: '#/components/schemas/RecipeStepOut'
+          type: array
+          title: Steps
+        mood_tags:
+          items:
+            $ref: '#/components/schemas/MoodScoreOut'
+          type: array
+          title: Mood Tags
+        total_estimated_cost_tl:
+          type: number
+          title: Total Estimated Cost Tl
+          default: 0.0
+      type: object
+      required:
+      - id
+      - title
+      - category
+      - description
+      - servings
+      - prep_min
+      - difficulty
+      - calories
+      - image_emoji
+      - ingredients
+      - steps
+      title: RecipeDetailOut
+    RecipeIngredientOut:
+      properties:
+        ingredient_id:
+          type: integer
+          title: Ingredient Id
+        name:
+          type: string
+          title: Name
+        canonical:
+          type: string
+          title: Canonical
+        quantity:
+          type: number
+          title: Quantity
+        unit:
+          type: string
+          title: Unit
+        is_optional:
+          type: boolean
+          title: Is Optional
+        is_pantry_staple:
+          type: boolean
+          title: Is Pantry Staple
+        allergen_tags:
+          items:
+            type: string
+          type: array
+          title: Allergen Tags
+        estimated_cost_tl:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Estimated Cost Tl
+      type: object
+      required:
+      - ingredient_id
+      - name
+      - canonical
+      - quantity
+      - unit
+      - is_optional
+      - is_pantry_staple
+      title: RecipeIngredientOut
+    RecipeStepOut:
+      properties:
+        step_no:
+          type: integer
+          title: Step No
+        instruction:
+          type: string
+          title: Instruction
+        timer_sec:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Timer Sec
+        tip:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Tip
+      type: object
+      required:
+      - step_no
+      - instruction
+      title: RecipeStepOut
+    RecommendationFeedbackRequest:
+      properties:
+        chosen_recipe_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Chosen Recipe Id
+        rating:
+          type: integer
+          maximum: 5.0
+          minimum: 1.0
+          title: Rating
+        note:
+          anyOf:
+          - type: string
+            maxLength: 300
+          - type: 'null'
+          title: Note
+      type: object
+      required:
+      - rating
+      title: RecommendationFeedbackRequest
+    RecommendationFeedbackResponse:
+      properties:
+        log_id:
+          type: integer
+          title: Log Id
+        chosen_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Chosen Id
+        feedback:
+          type: integer
+          title: Feedback
+        message:
+          type: string
+          title: Message
+      type: object
+      required:
+      - log_id
+      - feedback
+      - message
+      title: RecommendationFeedbackResponse
+    RecommendationRequest:
+      properties:
+        available_ingredients:
+          items:
+            type: string
+          type: array
+          title: Available Ingredients
+        mode:
+          type: integer
+          enum:
+          - 1
+          - 2
+          title: Mode
+          default: 1
+        budget_tl:
+          anyOf:
+          - type: number
+            minimum: 0.0
+          - type: 'null'
+          title: Budget Tl
+        mood:
+          type: string
+          title: Mood
+          default: mutlu
+        top_k:
+          type: integer
+          maximum: 10.0
+          minimum: 1.0
+          title: Top K
+          default: 5
+      type: object
+      title: RecommendationRequest
+    RecommendationResponse:
+      properties:
+        log_id:
+          type: integer
+          title: Log Id
+        mode:
+          type: integer
+          title: Mode
+        mood:
+          type: string
+          title: Mood
+        budget_tl:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Budget Tl
+        total_candidates_evaluated:
+          type: integer
+          title: Total Candidates Evaluated
+        passed_rule_filter_count:
+          type: integer
+          title: Passed Rule Filter Count
+        recommendations:
+          items:
+            $ref: '#/components/schemas/RecommendedRecipeCardOut'
+          type: array
+          title: Recommendations
+      type: object
+      required:
+      - log_id
+      - mode
+      - mood
+      - total_candidates_evaluated
+      - passed_rule_filter_count
+      - recommendations
+      title: RecommendationResponse
+    RecommendedRecipeCardOut:
+      properties:
+        recipe_id:
+          type: integer
+          title: Recipe Id
+        title:
+          type: string
+          title: Title
+        category:
+          type: string
+          title: Category
+        description:
+          type: string
+          title: Description
+        image_emoji:
+          type: string
+          title: Image Emoji
+        servings:
+          type: integer
+          title: Servings
+        prep_min:
+          type: integer
+          title: Prep Min
+        difficulty:
+          type: string
+          title: Difficulty
+        calories:
+          type: integer
+          title: Calories
+        rank_score:
+          type: number
+          title: Rank Score
+        mood_match_score:
+          type: number
+          title: Mood Match Score
+        coverage_ratio:
+          type: number
+          title: Coverage Ratio
+        survey_affinity_score:
+          type: number
+          title: Survey Affinity Score
+        matched_ingredients:
+          items:
+            type: string
+          type: array
+          title: Matched Ingredients
+        missing_ingredients:
+          items:
+            $ref: '#/components/schemas/MissingIngredientCostOut'
+          type: array
+          title: Missing Ingredients
+        estimated_missing_cost_tl:
+          type: number
+          title: Estimated Missing Cost Tl
+        explanation:
+          type: string
+          title: Explanation
+      type: object
+      required:
+      - recipe_id
+      - title
+      - category
+      - description
+      - image_emoji
+      - servings
+      - prep_min
+      - difficulty
+      - calories
+      - rank_score
+      - mood_match_score
+      - coverage_ratio
+      - survey_affinity_score
+      - matched_ingredients
+      - missing_ingredients
+      - estimated_missing_cost_tl
+      - explanation
+      title: RecommendedRecipeCardOut
+    RegisterRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 6
+          title: Password
+        full_name:
+          type: string
+          maxLength: 150
+          minLength: 2
+          title: Full Name
+      type: object
+      required:
+      - email
+      - password
+      - full_name
+      title: RegisterRequest
+    SurveyAnswerItemIn:
+      properties:
+        question_id:
+          type: integer
+          title: Question Id
+        mood:
+          type: string
+          title: Mood
+        preferred_categories:
+          items:
+            type: string
+          type: array
+          title: Preferred Categories
+        avoid_categories:
+          items:
+            type: string
+          type: array
+          title: Avoid Categories
+        notes:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Notes
+      type: object
+      required:
+      - question_id
+      - mood
+      title: SurveyAnswerItemIn
+    SurveyAnswerOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        question_id:
+          type: integer
+          title: Question Id
+        question_text:
+          type: string
+          title: Question Text
+        mood:
+          type: string
+          title: Mood
+        answer_json:
+          additionalProperties: true
+          type: object
+          title: Answer Json
+        updated_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Updated At
+      type: object
+      required:
+      - id
+      - question_id
+      - question_text
+      - mood
+      - answer_json
+      title: SurveyAnswerOut
+    SurveyQuestionOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        code:
+          type: string
+          title: Code
+        mood:
+          type: string
+          title: Mood
+        question_text:
+          type: string
+          title: Question Text
+        options_json:
+          items:
+            type: string
+          type: array
+          title: Options Json
+        display_order:
+          type: integer
+          title: Display Order
+      type: object
+      required:
+      - id
+      - code
+      - mood
+      - question_text
+      - options_json
+      - display_order
+      title: SurveyQuestionOut
+    SurveySubmissionRequest:
+      properties:
+        answers:
+          items:
+            $ref: '#/components/schemas/SurveyAnswerItemIn'
+          type: array
+          title: Answers
+      type: object
+      required:
+      - answers
+      title: SurveySubmissionRequest
+    UserProfileResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        email:
+          type: string
+          title: Email
+        full_name:
+          type: string
+          title: Full Name
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        survey_completed:
+          type: boolean
+          title: Survey Completed
+          default: false
+        blacklist_count:
+          type: integer
+          title: Blacklist Count
+          default: 0
+      type: object
+      required:
+      - id
+      - email
+      - full_name
+      - created_at
+      title: UserProfileResponse
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer

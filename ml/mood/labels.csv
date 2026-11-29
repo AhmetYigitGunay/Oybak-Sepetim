@@ -1,0 +1,426 @@
+id,title,category,ingredients_and_tags,mood,labeled_by
+49,Hızlı Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+332,Sıcak Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+47,Nefis Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+344,Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+316,Bol Lezzetli Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+96,Sıcak Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+318,Şef Usulü Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+120,Pratik Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak makarna,uzgun,Ahmet
+192,Sıcak Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+258,Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik makarna,yorgun,Onur
+13,Pratik Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+381,Şef Usulü Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+331,Günlük Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+69,Nefis Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+108,Ev Usulü Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+390,Bol Lezzetli Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+9,Anadolu Usulü Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+25,Nefis Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+74,Şef Usulü Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+327,Bol Lezzetli Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+156,Hızlı Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+99,Nefis Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak ekmek,uzgun,Yunus
+378,Hızlı Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+87,Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+211,Şef Usulü Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+2,Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar ekmek,mutlu,Onur
+159,Şef Usulü Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa makarna,uzgun,Yunus
+417,Sıcak Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+18,Tam Ölçülü Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+380,Tam Ölçülü Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+169,Tam Ölçülü Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+354,Nefis Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+328,Tam Ölçülü Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı makarna,yorgun,Ahmet
+234,Anadolu Usulü Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici,stresli,Onur
+118,Sıcak Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor tavuk,uzgun,Onur
+405,Günlük Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+150,Günlük Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+100,Geleneksel Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+407,Ev Usulü Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+82,Hızlı Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+229,Geleneksel Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü tavuk,stresli,Ali Efe
+129,Sıcak Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+51,Tam Ölçülü Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+97,Ev Usulü Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+235,Günlük Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+264,Anadolu Usulü Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+286,Anadolu Usulü Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+128,Günlük Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+284,Tam Ölçülü Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+320,Günlük Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+399,Geleneksel Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+285,Şef Usulü Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+287,Günlük Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+210,Tam Ölçülü Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici tavuk,stresli,Onur
+67,Ev Usulü Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+152,Ev Usulü Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+188,Tam Ölçülü Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+418,Ev Usulü Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+310,Sıcak Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+131,Pratik Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+28,Bol Lezzetli Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+205,Pratik Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü tavuk,stresli,Ali Efe
+72,Bol Lezzetli Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+413,Tam Ölçülü Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+80,Nefis Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği patlıcan,mutlu,Ahmet
+275,Anadolu Usulü Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+23,Ev Usulü Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı makarna,mutlu,Yunus
+396,Ev Usulü Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+323,Pratik Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+3,Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+171,Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+217,Nefis Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+176,Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık tavuk,stresli,Ahmet
+282,Hızlı Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik tavuk,yorgun,Onur
+353,Pratik Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+207,Geleneksel 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı patlıcan,stresli,Yunus
+299,Sıcak Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+92,Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+339,Tam Ölçülü Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+341,Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+199,Tam Ölçülü 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+376,Nefis Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+269,Nefis Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+263,Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+52,Şef Usulü Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+157,Bol Lezzetli Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+219,Hızlı Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+227,Pratik Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+352,Ev Usulü Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+119,Ev Usulü Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+174,Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+162,Sıcak Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+40,Tam Ölçülü Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+154,Nefis Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+8,Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+246,Günlük Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+161,Günlük Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+35,Pratik Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+329,Şef Usulü Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam tavuk,yorgun,Ali Efe
+83,Bol Lezzetli Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+29,Tam Ölçülü Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+293,Hızlı Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+271,Hızlı Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme ekmek,yorgun,Yunus
+212,Anadolu Usulü Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+410,Geleneksel Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+163,Ev Usulü Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak patlıcan,uzgun,Yunus
+226,Ev Usulü Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici makarna,stresli,Onur
+201,Anadolu Usulü Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola tavuk,stresli,Ali Efe
+401,Bol Lezzetli Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+314,Geleneksel Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+101,Hızlı Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+34,Ev Usulü Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+360,Anadolu Usulü Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+291,Nefis Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+351,Sıcak Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+194,Pratik Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici,stresli,Onur
+111,Geleneksel Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+90,Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+272,Bol Lezzetli Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+225,Sıcak Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+37,Geleneksel Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif bitter,mutlu,Ali Efe
+165,Nefis Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+244,Şef Usulü Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+38,Hızlı Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+61,Bol Lezzetli Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+262,Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+230,Hızlı Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+146,Bol Lezzetli Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+105,Anadolu Usulü Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+1,Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+388,Geleneksel Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+20,Anadolu Usulü Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+421,Geleneksel Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+252,Hızlı Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+41,Şef Usulü Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+403,Şef Usulü Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+68,Pratik Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+294,Bol Lezzetli Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+54,Günlük Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+197,Hızlı Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+342,Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+221,Tam Ölçülü Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+110,Nefis Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+77,Sıcak Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+114,Tam Ölçülü Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı ekmek,uzgun,Onur
+116,Anadolu Usulü Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+259,Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+364,Pratik Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+58,Nefis Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+107,Sıcak Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+270,Geleneksel Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+214,Sıcak Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+64,Anadolu Usulü Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+305,Bol Lezzetli Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+419,Pratik Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+145,Hızlı Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı patlıcan,uzgun,Ali Efe
+158,Tam Ölçülü Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+313,Nefis Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+359,Şef Usulü Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+148,Şef Usulü Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+19,Şef Usulü Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+283,Bol Lezzetli Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+373,Sıcak Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit bitter,enerjik,Ali Efe
+17,Bol Lezzetli Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+30,Şef Usulü Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+172,Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+302,Nefis Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+184,Nefis Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+256,Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+88,Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+393,Anadolu Usulü Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+336,Geleneksel Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+121,Nefis Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+198,Bol Lezzetli Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+147,Tam Ölçülü Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+206,Nefis Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün bitter,stresli,Onur
+349,Anadolu Usulü Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+247,Sıcak 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı patlıcan,stresli,Yunus
+164,Pratik Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek ekmek,uzgun,Ahmet
+187,Bol Lezzetli Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+179,Anadolu Usulü Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+75,Anadolu Usulü Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+232,Tam Ölçülü Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+338,Bol Lezzetli Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+12,Ev Usulü Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+315,Hızlı Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+425,Şef Usulü Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+137,Şef Usulü Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+265,Günlük Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+406,Sıcak Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+78,Ev Usulü Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+46,Pratik Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+93,Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase tavuk,uzgun,Ali Efe
+324,Nefis Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+242,Bol Lezzetli Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici tavuk,stresli,Onur
+384,Sıcak Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+365,Nefis Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+73,Tam Ölçülü Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+404,Anadolu Usulü Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+135,Bol Lezzetli Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+253,Bol Lezzetli Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+151,Sıcak Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+292,Geleneksel Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika ekmek,yorgun,Ahmet
+71,Hızlı Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+257,Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+301,Pratik Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay makarna,yorgun,Ali Efe
+321,Sıcak Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam makarna,yorgun,Ali Efe
+296,Şef Usulü Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+48,Geleneksel Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+317,Tam Ölçülü Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay ekmek,yorgun,Ali Efe
+196,Geleneksel Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+281,Geleneksel Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+228,Nefis Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+218,Geleneksel Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici,stresli,Onur
+81,Geleneksel Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+50,Bol Lezzetli Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar bitter,mutlu,Onur
+185,Geleneksel Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola makarna,stresli,Ali Efe
+31,Anadolu Usulü Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+60,Hızlı Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra patlıcan,mutlu,Ahmet
+335,Nefis Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+367,Hızlı Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+368,Bol Lezzetli Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+117,Günlük Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+385,Ev Usulü Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+288,Sıcak Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+382,Anadolu Usulü Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+141,Ev Usulü Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase patlıcan,uzgun,Ali Efe
+191,Günlük 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+266,Sıcak Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+89,Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+136,Tam Ölçülü Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+261,Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+267,Ev Usulü Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay patlıcan,yorgun,Yunus
+95,Günlük Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+149,Anadolu Usulü Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase bitter,uzgun,Ali Efe
+422,Hızlı Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç bitter,enerjik,Onur
+306,Tam Ölçülü Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+63,Şef Usulü Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı tavuk,mutlu,Yunus
+312,Pratik Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+104,Şef Usulü Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+57,Pratik Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+76,Günlük Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+24,Pratik Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği ekmek,mutlu,Ahmet
+5,Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif tavuk,mutlu,Ali Efe
+203,Sıcak Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+347,Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+255,Şef Usulü 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+183,Pratik 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+397,Pratik Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+122,Geleneksel Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+177,Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+307,Şef Usulü Patatesli Köy Yumurtası,Kahvaltı & Pratik,patates yumurta sıvı yağ tuz tek tava doyurucu kolay,yorgun,Yunus
+303,Geleneksel Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+350,Günlük Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+279,Pratik Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+423,Bol Lezzetli Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+124,Bol Lezzetli Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+44,Sıcak Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+98,Pratik Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+6,Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet makarna,mutlu,Onur
+142,Pratik Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+144,Geleneksel Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+298,Günlük Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+133,Geleneksel Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+182,Ev Usulü Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+361,Günlük Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+394,Günlük Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+366,Geleneksel Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+167,Hızlı Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+254,Tam Ölçülü Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+389,Hızlı Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+358,Tam Ölçülü Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+412,Bol Lezzetli Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+238,Pratik Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+325,Geleneksel Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+231,Bol Lezzetli 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+356,Hızlı Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+45,Ev Usulü Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+126,Şef Usulü Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+166,Geleneksel Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor bitter,uzgun,Onur
+138,Anadolu Usulü Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+391,Tam Ölçülü Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+370,Şef Usulü Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+248,Ev Usulü Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+400,Hızlı Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+139,Günlük Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+268,Pratik Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+91,Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+223,Anadolu Usulü 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+337,Hızlı Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+236,Sıcak Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+186,Hızlı Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici makarna,stresli,Onur
+222,Şef Usulü Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+55,Sıcak Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+251,Geleneksel Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+355,Geleneksel Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+7,Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı patlıcan,mutlu,Yunus
+175,5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+260,Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika ekmek,yorgun,Ahmet
+345,Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+190,Anadolu Usulü Papatya Eşliğinde Ballı Cevizli Yulaf Bar,Atıştırmalık,yulaf ezmesi bal ceviz içi tahin rahatlatıcı ara öğün,stresli,Onur
+369,Tam Ölçülü Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı bitter,enerjik,Ali Efe
+273,Tam Ölçülü Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+178,Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici,stresli,Onur
+22,Sıcak Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+290,Pratik Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+62,Tam Ölçülü Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+308,Anadolu Usulü Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika bitter,yorgun,Ahmet
+155,Geleneksel Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+53,Anadolu Usulü Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+125,Tam Ölçülü Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+375,Pratik Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+39,Bol Lezzetli Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+102,Bol Lezzetli Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+204,Ev Usulü Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+193,Ev Usulü Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+409,Nefis Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+322,Ev Usulü Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+372,Günlük Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+297,Anadolu Usulü Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+56,Ev Usulü Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+160,Anadolu Usulü Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+84,Tam Ölçülü Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+346,Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+326,Hızlı Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı tavuk,yorgun,Onur
+311,Ev Usulü Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme ekmek,yorgun,Yunus
+86,Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+189,Şef Usulü Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+132,Nefis Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+420,Nefis Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+112,Hızlı Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+374,Ev Usulü Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+59,Geleneksel Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+243,Tam Ölçülü Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+65,Günlük Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe
+123,Hızlı Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+79,Pratik Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+379,Bol Lezzetli Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+411,Hızlı Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+103,Tam Ölçülü Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa ekmek,uzgun,Yunus
+127,Anadolu Usulü Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+16,Hızlı Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+21,Günlük Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+334,Pratik Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+36,Nefis Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+333,Ev Usulü Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+115,Şef Usulü Kaşarlı Sıcak Domates Çorbası,Çorba,domates tereyağı un süt kaşar peyniri yumuşak içimli sıcak,uzgun,Yunus
+180,Günlük Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+27,Hızlı Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+277,Sıcak Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+10,Günlük Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar bitter,mutlu,Onur
+241,Hızlı Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+42,Anadolu Usulü Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+130,Ev Usulü Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+416,Günlük Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+143,Nefis Sıcak Süzme Kırmızı Mercimek Çorbası,Çorba,kırmızı mercimek soğan havuç patates tereyağı limon iç ısıtan şifa,uzgun,Yunus
+363,Ev Usulü Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+387,Nefis Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+362,Sıcak Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+233,Şef Usulü Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+109,Pratik Terbiyeli Yayla Çorbası,Çorba,yoğurt pirinç yumurta nane tereyağı rahatlatıcı sıcak kase,uzgun,Ali Efe
+168,Bol Lezzetli Kremalı Mantarlı Bol Soslu Makarna,Makarna & Pilav,makarna mantar krema sarımsak kaşar peyniri konfor yemeği sıcak,uzgun,Ahmet
+408,Pratik Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+134,Hızlı Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+26,Geleneksel Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+94,Anadolu Usulü Akışkan Çikolatalı Fincan Sufle,Tatlı,bitter çikolata kakao yumurta süt şeker un sıcak tatlı moral konfor,uzgun,Onur
+237,Ev Usulü Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+70,Geleneksel Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+220,Bol Lezzetli Kakaolu Fıstıklı Kıtır Kurabiye,Tatlı,tereyağı un bitter çikolata yer fıstığı çay yanı mola,stresli,Ahmet
+330,Anadolu Usulü Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+43,Günlük Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+398,Nefis Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+340,Şef Usulü Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+289,Ev Usulü Klasik Sulu Menemen,Kahvaltı & Pratik,yumurta domates yeşil biber tereyağı tek tava kolay akşam,yorgun,Ali Efe
+304,Hızlı Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+202,Günlük Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici,stresli,Onur
+14,Nefis Zeytinyağlı Yaprak Sarma,Salata & Meze,pirinç kuru soğan zeytinyağı limon maydanoz özenli davet,mutlu,Onur
+274,Şef Usulü Beyaz Peynirli 5 Dakika Omleti,Kahvaltı & Pratik,yumurta beyaz peynir maydanoz tereyağı çok hızlı pratik,yorgun,Onur
+319,Anadolu Usulü Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+66,Sıcak Puf Pankek ve Taze Meyve Tabağı,Kahvaltı & Pratik,yumurta süt un bal muz çilek neşeli kahvaltı keyifli Pazar,mutlu,Onur
+240,Geleneksel Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+85,Şef Usulü Ev Yapımı Kıymalı Pide,Ana Yemek,un dana kıyma domates biber kaşar peyniri fırın keyif,mutlu,Ali Efe
+371,Anadolu Usulü Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+208,Hızlı Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+348,Sebzeli Karabuğday / Bulgur Kasesi,Makarna & Pilav,bulgur havuç yeşil biber domates zeytinyağı dengeli karbonhidrat,enerjik,Ahmet
+343,Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+173,Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+402,Tam Ölçülü Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+15,Geleneksel Çilekli Magnolia Tatlısı,Tatlı,süt krema bisküvi şeker muz kutlama tatlısı,mutlu,Yunus
+249,Pratik Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+224,Günlük Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+140,Sıcak Sıcak Kakaolu Islak Kek,Tatlı,kakao süt yumurta şeker çikolata soslu yumuşacık kek,uzgun,Ahmet
+414,Şef Usulü Ton Balıklı Akdeniz Salatası,Salata & Meze,ton balığı domates salatalık zeytinyağı limon mısır hafif dinç,enerjik,Onur
+250,Nefis Sıcak Ezogelin Çorbası,Çorba,kırmızı mercimek bulgur pirinç salça nane sakinleştirici,stresli,Onur
+113,Bol Lezzetli Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+309,Günlük Yoğurtlu Semizotu / Salatalık Cacık Kasesi,Salata & Meze,yoğurt salatalık sarımsak zeytinyağı pişirmeden serin kolay,yorgun,Ali Efe
+280,Nefis Salçalı 10 Dakika Öğrenci Makarnası,Makarna & Pilav,makarna domates salçası tereyağı yoğurt tek tencere zahmetsiz hızlı,yorgun,Ahmet
+377,Geleneksel Ispanaklı Köy Yumurtası,Ana Yemek,ıspanak yumurta kuru soğan zeytinyağı demir vitamin sağlıklı,enerjik,Ali Efe
+383,Günlük Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+276,Günlük Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+215,Ev Usulü 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+415,Anadolu Usulü Cevizli Tahinli Enerji Topları,Atıştırmalık,yulaf ezmesi tahin bal ceviz içi kakao antrenman öncesi enerji,enerjik,Yunus
+386,Pratik Zeytinyağlı Nohutlu Tahıl Salatası,Salata & Meze,nohut bulgur maydanoz limon zeytinyağı domates bitkisel protein,enerjik,Onur
+153,Pratik Anne Sütlacı,Tatlı,süt pirinç toz şeker vanilya tarçın huzur veren sütlü tatlı,uzgun,Ali Efe
+181,Sıcak Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+4,Tavuklu Nohutlu Tereyağlı Pilav,Ana Yemek,pirinç tavuk göğsü nohut tereyağı doyurucu kalabalık sofra,mutlu,Ahmet
+245,Anadolu Usulü Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+195,Nefis Sucuklu Kaşarlı Çıtır Tost,Atıştırmalık,ekmek sucuk kaşar peyniri tereyağı 5 dakika hızlı çıtır pratik,stresli,Yunus
+295,Tam Ölçülü Peynirli Domatesli Soğuk Sandviç,Kahvaltı & Pratik,ekmek beyaz peynir domates salatalık zeytinyağı sıfır pişirme,yorgun,Yunus
+392,Şef Usulü Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+11,Sıcak Anne Usulü Izgara Köfte ve Elma Dilim Patates,Ana Yemek,dana kıyma soğan patates kimyon karabiber aile sofrası kutlama,mutlu,Yunus
+357,Bol Lezzetli Yüksek Proteinli Sebzeli Tavuk Sote,Ana Yemek,tavuk göğsü yeşil biber domates soğan sporcu protein fit,enerjik,Ali Efe
+300,Ev Usulü Hazır Ton Balıklı Pratik Kase,Salata & Meze,ton balığı mısır domates salatalık limon pişirmesiz 5 dakika,yorgun,Ahmet
+395,Sıcak Izgara Tavuklu Çoban Salata,Salata & Meze,tavuk göğsü domates salatalık yeşil biber limon fit öğün,enerjik,Yunus
+200,Şef Usulü Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+216,Pratik Fırında Baharatlı Çıtır Patates,Atıştırmalık,patates zeytinyağı tuz kekik çıtır atıştırmalık,stresli,Ahmet
+106,Günlük Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+32,Günlük Sebzeli Fırın Tavuk Baget,Ana Yemek,tavuk patates havuç sarımsak zeytinyağı akşam yemeği,mutlu,Ahmet
+424,Tam Ölçülü Muzlu Ballı Proteinli Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bal ceviz sabah enerjisi lif,enerjik,Ahmet
+239,Nefis 5 Dakikada Kaşarlı Dürüm,Atıştırmalık,kaşar peyniri domates yeşil biber lavaş ekmek zahmetsiz hızlı,stresli,Yunus
+278,Ev Usulü Tereyağlı Sade Erişte / Makarna,Makarna & Pilav,makarna tereyağı beyaz peynir az bulaşık hızlı,yorgun,Onur
+170,Şef Usulü Sarımsaklı Yoğurtlu Mantı Makarna,Makarna & Pilav,makarna yoğurt sarımsak tereyağı salça ev sıcaklığı,uzgun,Onur
+209,Bol Lezzetli Muzlu Çikolatalı Yulaf Kasesi,Kahvaltı & Pratik,yulaf ezmesi süt muz bitter çikolata hızlı mola,stresli,Ali Efe
+213,Günlük Pratik Kupa Kek,Tatlı,un süt kakao şeker sıvı yağ hızlı tatlı kriz çözümü,stresli,Ali Efe
+33,Sıcak Misafirlik Fırın Karnıyarık,Ana Yemek,patlıcan dana kıyma domates yeşil biber sarımsak ziyafet paylaşım hafta sonu,mutlu,Ali Efe

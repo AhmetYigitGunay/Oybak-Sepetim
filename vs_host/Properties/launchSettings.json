@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "TarifimCepte (Mobil Web + Swagger API)": {
+      "commandName": "Project",
+      "commandLineArgs": "",
+      "environmentVariables": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    "TarifimCepte (Pytest Testlerini Çalıştır)": {
+      "commandName": "Project",
+      "commandLineArgs": "--run-tests"
+    },
+    "TarifimCepte (Flutter Widget Testleri)": {
+      "commandName": "Project",
+      "commandLineArgs": "--run-flutter-tests"
+    }
+  }
+}

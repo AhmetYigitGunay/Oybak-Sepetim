@@ -1,0 +1,16 @@
+{
+  "model_name": "GradientBoosting Recipe Ranker (v1)",
+  "total_scenarios": 64,
+  "total_pairs": 384,
+  "train_scenarios": 48,
+  "test_scenarios": 16,
+  "ndcg_at_5": 0.9965,
+  "precision_at_5": 1.0,
+  "feature_importances": {
+    "coverage_ratio": 0.4382,
+    "mood_match_score": 0.1994,
+    "survey_affinity_score": 0.1759,
+    "normalized_missing_cost": 0.1422,
+    "normalized_prep_time": 0.0443
+  }
+}

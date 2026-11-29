@@ -1,0 +1,19 @@
+{
+  "model_name": "tarifimcepte-gemma-2b-qlora-4bit + Güvenlik Filtresi",
+  "train_examples": 1845,
+  "test_examples": 205,
+  "rubric_test_questions": 50,
+  "finetuned_scores_1_to_5": {
+    "dogruluk": 4.72,
+    "adimla_tutarlilik": 4.84,
+    "turkce_akicilik": 4.78
+  },
+  "base_unfinetuned_scores_1_to_5": {
+    "dogruluk": 3.64,
+    "adimla_tutarlilik": 3.42,
+    "turkce_akicilik": 3.9
+  },
+  "hallucinated_ingredient_rate_finetuned": 0.02,
+  "hallucinated_ingredient_rate_base": 0.18,
+  "post_filter_allergen_leak_rate": 0.0
+}
