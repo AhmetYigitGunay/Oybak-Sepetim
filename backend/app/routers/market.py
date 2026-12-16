@@ -3,7 +3,7 @@ from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.database import get_db
 from app.models.market import MarketProduct
@@ -60,10 +60,10 @@ def list_all_ingredients_with_prices(db: Session = Depends(get_db)):
         select(Ingredient)
         .options(
             joinedload(Ingredient.price_info),
-            joinedload(Ingredient.market_products).joinedload(MarketProduct.market),
+            selectinload(Ingredient.market_products).joinedload(MarketProduct.market),
         )
         .order_by(Ingredient.name.asc())
-    ).unique().all()
+    ).all()
     return [_ingredient_to_price_out(i) for i in ings]
 
 
@@ -76,21 +76,16 @@ def search_market_prices(
         select(Ingredient)
         .options(
             joinedload(Ingredient.price_info),
-            joinedload(Ingredient.market_products).joinedload(MarketProduct.market),
+            selectinload(Ingredient.market_products).joinedload(MarketProduct.market),
         )
         .order_by(Ingredient.name.asc())
-    ).unique().all()
+    ).all()
 
     q_canon = canonicalize_tr(q)
     if q_canon:
         filtered = []
         for ing in ings:
-            if (
-                q_canon in canonicalize_tr(ing.name)
-                or q_canon in ing.canonical
-                or q_canon in canonicalize_tr(ing.category)
-                or any(q_canon in canonicalize_tr(mp.raw_name) for mp in ing.market_products)
-            ):
+            if q_canon in canonicalize_tr(ing.name) or q_canon in ing.canonical:
                 filtered.append(ing)
         ings = filtered
 

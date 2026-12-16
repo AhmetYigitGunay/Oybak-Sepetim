@@ -1,5 +1,6 @@
 """Ahmet Yiğit Günay — Maliyet / Bütçe Hesaplama ve Ortalama Fiyat Yenileme Servisi"""
 from datetime import datetime, timezone
+import math
 from typing import Dict, List, Optional, Tuple
 import unicodedata
 
@@ -157,7 +158,8 @@ def estimate_single_ingredient_cost(
     unit: str,
 ) -> Tuple[float, float, str, Optional[str], Optional[str], Optional[float]]:
     """
-    Tek bir eksik malzeme için porsiyon bazlı tahmini maliyeti ve en uygun market paketini döndürür.
+    Tek bir eksik malzeme için marketten alınabilecek paket birimine göre maliyeti döndürür.
+    Tarif porsiyonuna bölmez; en uygun market paketinden kaç adet alınması gerektiğini hesaplar.
     Dönüş: (normalized_qty, estimated_cost_tl, std_unit, cheapest_market, cheapest_product_name, cheapest_pkg_price)
     """
     price_row = ingredient.price_info or db.get(IngredientPrice, ingredient.id)
@@ -165,7 +167,6 @@ def estimate_single_ingredient_cost(
     avg_unit_price = price_row.avg_unit_price if price_row else 50.0
 
     norm_qty = convert_to_standard_unit(quantity, unit, std_unit)
-    est_cost = round(max(1.5, norm_qty * avg_unit_price), 2)
 
     cheapest_market = None
     cheapest_name = None
@@ -177,6 +178,17 @@ def estimate_single_ingredient_cost(
         cheapest_market = best.market.name if best.market else None
         cheapest_name = best.raw_name
         cheapest_pkg_price = round(best.price, 2)
+
+        pkg_std_qty = (
+            best.price / best.normalized_unit_price
+            if best.normalized_unit_price and best.normalized_unit_price > 0
+            else 1.0
+        )
+        packs_needed = max(1, math.ceil((norm_qty / max(pkg_std_qty, 1e-6)) - 1e-6))
+        est_cost = round(packs_needed * best.price, 2)
+    else:
+        packs_needed = max(1, math.ceil(norm_qty - 1e-6))
+        est_cost = round(packs_needed * avg_unit_price, 2)
 
     return round(norm_qty, 3), est_cost, std_unit, cheapest_market, cheapest_name, cheapest_pkg_price
 
@@ -231,7 +243,7 @@ def estimate_budget(
             )
         )
         total_cost += est_cost
-        package_total += cheap_pkg if cheap_pkg is not None else est_cost
+        package_total += est_cost
 
     total_cost = round(total_cost, 2)
     package_total = round(package_total, 2)
