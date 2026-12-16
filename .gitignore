@@ -13,7 +13,12 @@ ENV/
 # Database & Local Secrets
 .env
 *.db
+*.db-shm
+*.db-wal
 *.sqlite3
+
+# Agent tooling
+.agents/
 
 # Visual Studio / .NET
 .vs/

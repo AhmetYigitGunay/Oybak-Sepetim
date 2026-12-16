@@ -110,6 +110,34 @@ def recipe_violates_blacklist(
     return False
 
 
+# Kısa günlük kullanım adlarından standart malzeme anahtarına güvenli eşleme
+INGREDIENT_ALIASES: Dict[str, str] = {
+    "seker": "toz seker",
+    "biber": "yesil biber",
+    "sogan": "kuru sogan",
+    "salca": "domates salcasi",
+    "peynir": "beyaz peynir",
+    "kasar": "kasar peyniri",
+    "tavuk": "tavuk gogsu",
+    "kiyma": "dana kiyma",
+    "cikolata": "bitter cikolata",
+    "yulaf": "yulaf ezmesi",
+    "ceviz": "ceviz ici",
+    "fistik": "yer fistigi",
+    "mercimek": "kirmizi mercimek",
+    "misir": "konserve misir",
+}
+
+
+def _user_has_ingredient(ing_canon: str, user_have_set: Set[str]) -> bool:
+    if ing_canon in user_have_set:
+        return True
+    for u_ing in user_have_set:
+        if INGREDIENT_ALIASES.get(u_ing) == ing_canon:
+            return True
+    return False
+
+
 def filter_candidate_recipes(
     recipes: List[Recipe],
     blacklist_items: List[BlacklistItem],
@@ -154,11 +182,8 @@ def filter_candidate_recipes(
             ing_canon = canonicalize_tr(ing.canonical or ing.name)
             is_staple = bool(ing.is_pantry_staple or ing_canon in staples_set)
 
-            # Kullanıcının elindeki malzemeyle eşleşiyor mu?
-            in_user_pantry = any(
-                u_ing == ing_canon or (len(u_ing) >= 3 and (u_ing in ing_canon.split() or ing_canon in u_ing))
-                for u_ing in user_have_set
-            )
+            # Kullanıcının elindeki malzemeyle eşleşiyor mu? (tam ad veya güvenli kısa ad)
+            in_user_pantry = _user_has_ingredient(ing_canon, user_have_set)
 
             if ri.is_optional:
                 if in_user_pantry:

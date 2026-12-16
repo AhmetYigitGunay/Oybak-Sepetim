@@ -19,7 +19,7 @@ INGREDIENTS_DATA: List[Tuple[str, str, str, List[str], bool, float, str, float]]
     ("Tuz", "Temel Kiler", "kg", [], True, 24.0, "750 g", 18.0),
     ("Sıvı Yağ", "Temel Kiler", "l", [], True, 78.0, "1 L", 78.0),
     ("Karabiber", "Temel Kiler", "kg", [], True, 480.0, "50 g", 24.0),
-    ("Zeytinyağı", "Temel Kiler", "l", [], False, 290.0, "500 ml", 145.0),
+    ("Zeytinyağı", "Temel Kiler", "l", [], True, 290.0, "500 ml", 145.0),
     ("Tereyağı", "Süt Ürünleri", "kg", ["laktoz", "süt"], False, 380.0, "250 g", 95.0),
     ("Süt", "Süt Ürünleri", "l", ["laktoz", "süt"], False, 38.0, "1 L", 38.0),
     ("Yoğurt", "Süt Ürünleri", "kg", ["laktoz", "süt"], False, 56.0, "1 kg", 56.0),
@@ -29,9 +29,9 @@ INGREDIENTS_DATA: List[Tuple[str, str, str, List[str], bool, float, str, float]]
     ("Yumurta", "Kahvaltılık", "adet", ["yumurta"], False, 5.2, "15 adet", 78.0),
     ("Domates", "Sebze", "kg", [], False, 42.0, "1 kg", 42.0),
     ("Yeşil Biber", "Sebze", "kg", [], False, 48.0, "500 g", 24.0),
-    ("Kuru Soğan", "Sebze", "kg", [], False, 22.0, "1 kg", 22.0),
-    ("Sarımsak", "Sebze", "kg", [], False, 180.0, "250 g", 45.0),
-    ("Patates", "Sebze", "kg", [], False, 24.0, "1 kg", 24.0),
+    ("Kuru Soğan", "Sebze", "kg", [], True, 22.0, "1 kg", 22.0),
+    ("Sarımsak", "Sebze", "kg", [], True, 180.0, "250 g", 45.0),
+    ("Patates", "Sebze", "kg", [], True, 24.0, "1 kg", 24.0),
     ("Salatalık", "Sebze", "kg", [], False, 38.0, "1 kg", 38.0),
     ("Limon", "Meyve & Sebze", "adet", [], False, 6.5, "4 adet", 26.0),
     ("Ispanak", "Sebze", "kg", [], False, 46.0, "500 g", 23.0),
@@ -52,8 +52,8 @@ INGREDIENTS_DATA: List[Tuple[str, str, str, List[str], bool, float, str, float]]
     ("Yulaf Ezmesi", "Bakliyat & Tahıl", "kg", ["gluten"], False, 84.0, "500 g", 42.0),
     ("Un", "Bakliyat & Tahıl", "kg", ["gluten"], False, 34.0, "1 kg", 34.0),
     ("Ekmek", "Fırın", "adet", ["gluten"], False, 12.5, "1 adet", 12.5),
-    ("Domates Salçası", "Temel Kiler", "kg", [], False, 68.0, "830 g", 56.4),
-    ("Toz Şeker", "Temel Kiler", "kg", [], False, 40.0, "1 kg", 40.0),
+    ("Domates Salçası", "Temel Kiler", "kg", [], True, 68.0, "830 g", 56.4),
+    ("Toz Şeker", "Temel Kiler", "kg", [], True, 40.0, "1 kg", 40.0),
     ("Kakao", "Tatlı & Pasta", "kg", [], False, 360.0, "100 g", 36.0),
     ("Bitter Çikolata", "Tatlı & Pasta", "kg", ["laktoz", "süt", "soya"], False, 550.0, "80 g", 44.0),
     ("Bal", "Kahvaltılık", "kg", [], False, 320.0, "460 g", 147.2),
@@ -75,36 +75,72 @@ SURVEY_QUESTIONS = [
     (
         "happy_food",
         "mutlu",
-        "Mutlu ve keyifli olduğunuzda hangi tarz yemekleri pişirmeyi tercih edersiniz?",
-        ["Ana Yemek", "Makarna & Pilav", "Tatlı", "Salata & Meze", "Kahvaltı & Pratik"],
+        "😊 Keyfin yerindeyken sofrada seni en çok ne mutlu eder?",
+        [
+            "Ev Yemekleri & Ana Yemek",
+            "Fırın & Izgara",
+            "Makarna & Pilav",
+            "Zeytinyağlı & Sebze",
+            "Tatlı & Pasta",
+            "Salata & Meze",
+            "Hamur İşi & Börek",
+        ],
         1,
     ),
     (
         "sad_food",
         "uzgun",
-        "Moraliniz bozuk veya üzgün olduğunuzda size iyi gelen (konfor) yemekler nelerdir?",
-        ["Tatlı", "Çorba", "Makarna & Pilav", "Atıştırmalık", "Kahvaltı & Pratik"],
+        "🫂 Moralin düşükken içini ısıtan konfor lezzetlerin neler?",
+        [
+            "Sıcak Çorba",
+            "Çikolatalı & Sütlü Tatlı",
+            "Kremalı & Soslu Makarna",
+            "Ev Yemekleri & Ana Yemek",
+            "Fırından Sıcak Atıştırmalık",
+            "Sıcak Kahvaltılık",
+        ],
         2,
     ),
     (
         "stressed_food",
         "stresli",
-        "Yoğun ve stresli anlarda mutfakta nasıl tarifler görmek istersiniz?",
-        ["Kahvaltı & Pratik", "Atıştırmalık", "Tatlı", "Makarna & Pilav", "Çorba"],
+        "⚡ Yoğun ve stresli bir günde mutfakta ne ararsın?",
+        [
+            "15 Dakikada Pratik",
+            "Çıtır Atıştırmalık",
+            "Hamur İşi & Börek",
+            "Çikolatalı & Sütlü Tatlı",
+            "Sıcak Çorba",
+            "Tek Tava Lezzetler",
+        ],
         3,
     ),
     (
         "tired_food",
         "yorgun",
-        "Çok yorgun olduğunuz bir akşam ne tür hızlı tarifler tercih edersiniz?",
-        ["Çorba", "Kahvaltı & Pratik", "Makarna & Pilav", "Salata & Meze"],
+        "😴 Çok yorgun olduğunda minimum zahmetle ne yaparsın?",
+        [
+            "Tek Tava Lezzetler",
+            "15 Dakikada Pratik",
+            "Sıcak Kahvaltılık",
+            "Kremalı & Soslu Makarna",
+            "Sıcak Çorba",
+            "Hafif Salata & Kase",
+        ],
         4,
     ),
     (
         "energetic_food",
         "enerjik",
-        "Enerjik ve spor/hareket odaklı hissettiğinizde tercihiniz nedir?",
-        ["Salata & Meze", "Ana Yemek", "Kahvaltı & Pratik", "Atıştırmalık"],
+        "💪 Enerjik ve zinde hissederken tercihin hangileri olur?",
+        [
+            "Yüksek Protein & Fit",
+            "Hafif Salata & Kase",
+            "Zeytinyağlı & Sebze",
+            "Fırın & Izgara",
+            "Sıcak Kahvaltılık",
+            "Sağlıklı Atıştırmalık",
+        ],
         5,
     ),
 ]
@@ -398,19 +434,76 @@ RECIPES_SEED = [
     {
         "title": "Ispanaklı Yumurta",
         "category": "Ana Yemek",
-        "description": "Demir ve vitamin deposu taze ıspanakların soğan ve yumurtayla nefis uyumu.",
-        "servings": 2, "prep_min": 20, "difficulty": "Kolay", "calories": 240, "emoji": "🥬",
-        "moods": {"enerjik": 0.91, "yorgun": 0.80, "mutlu": 0.78, "stresli": 0.74, "uzgun": 0.64},
+        "description": "Demir ve vitamin deposu taze ıspanakların yumurta ile nefis uyumu.",
+        "servings": 2, "prep_min": 18, "difficulty": "Kolay", "calories": 240, "emoji": "🥬",
+        "moods": {"enerjik": 0.92, "yorgun": 0.84, "mutlu": 0.78, "stresli": 0.74, "uzgun": 0.64},
         "ingredients": [
             ("Ispanak", 0.4, "kg", False),
-            ("Kuru Soğan", 1, "adet", False),
             ("Yumurta", 2, "adet", False),
-            ("Zeytinyağı", 2, "yemek kaşığı", False),
+            ("Sıvı Yağ", 2, "yemek kaşığı", False),
+            ("Kuru Soğan", 1, "adet", True),
         ],
         "steps": [
             (1, "Ispanakları bol suda kumları gidene kadar yıkayıp iri doğrayın.", None, "Sirkeli suda 5 dakika bekletmek temizliği kolaylaştırır."),
-            (2, "Zeytinyağında doğranmış soğanları kavurup ıspanakları ekleyin, suyunu çekene dek pişirin.", 420, "Ispanak hızla hacim kaybedecektir."),
+            (2, "Yağda (varsa soğanla birlikte) ıspanakları soteleyip suyunu çekene dek pişirin.", 360, "Ispanak hızla hacim kaybedecektir."),
             (3, "Tavada küçük yuvalar açıp yumurtaları kırın, tuz ve karabiber serperek pişirin.", 180, "Yanında yoğurt ile servis edin."),
+        ],
+    },
+    {
+        "title": "Ispanaklı Kaşarlı Omlet",
+        "category": "Kahvaltı & Pratik",
+        "description": "Tereyağında sote edilmiş taze ıspanak ve uzayan kaşar peyniriyle 12 dakikada yüksek proteinli omlet.",
+        "servings": 1, "prep_min": 12, "difficulty": "Kolay", "calories": 310, "emoji": "🍳",
+        "moods": {"enerjik": 0.94, "yorgun": 0.91, "stresli": 0.80, "mutlu": 0.78, "uzgun": 0.66},
+        "ingredients": [
+            ("Ispanak", 0.15, "kg", False),
+            ("Yumurta", 2, "adet", False),
+            ("Kaşar Peyniri", 0.05, "kg", False),
+            ("Tereyağı", 1, "yemek kaşığı", False),
+        ],
+        "steps": [
+            (1, "Tereyağını tavada eritin ve doğranmış ıspanakları 2 dakika soteleyin.", 120, "Ispanaklar solunca fazla suyunu çektirin."),
+            (2, "Çırpılmış yumurtaları ıspanakların üzerine döküp kısık ateşte pişirin.", 180, "Tavanın kapağını kapatırsanız içi daha dengeli pişer."),
+            (3, "Üzerine rendelenmiş kaşar peyniri ekleyip ikiye katlayarak sıcak servis edin.", 60, "İsterseniz bir tutam pul biber ekleyebilirsiniz."),
+        ],
+    },
+    {
+        "title": "Ispanaklı Domatesli Kaşarlı Makarna",
+        "category": "Makarna & Pilav",
+        "description": "Taze ıspanak, domates sosu ve erimiş kaşar peyniriyle tek tencerede besleyici ve doyurucu makarna.",
+        "servings": 2, "prep_min": 18, "difficulty": "Kolay", "calories": 430, "emoji": "🍝",
+        "moods": {"yorgun": 0.89, "uzgun": 0.86, "mutlu": 0.84, "stresli": 0.82, "enerjik": 0.79},
+        "ingredients": [
+            ("Makarna", 0.25, "kg", False),
+            ("Ispanak", 0.2, "kg", False),
+            ("Domates", 2, "adet", False),
+            ("Tereyağı", 1, "yemek kaşığı", False),
+            ("Kaşar Peyniri", 0.06, "kg", True),
+            ("Domates Salçası", 1, "yemek kaşığı", True),
+        ],
+        "steps": [
+            (1, "Makarnayı kaynar tuzlu suda 9-10 dakika haşlayın ve haşlama suyundan yarım bardak ayırın.", 600, "Haşlama suyu sosun makarnaya tutunmasını sağlar."),
+            (2, "Tereyağında küp doğranmış domatesleri (ve varsa salçayı) 3 dakika kavurup doğranmış ıspanakları ekleyin.", 240, "Ispanakları fazla öldürmeden 2 dakika çevirin."),
+            (3, "Süzülen makarnayı ve rendelenmiş kaşar peynirini sosa ekleyip karıştırarak servis edin.", 120, "Sıcak servis edince kaşar harika uzar."),
+        ],
+    },
+    {
+        "title": "Biberli Mısırlı Ispanak Sote",
+        "category": "Ana Yemek",
+        "description": "Yeşil biber, domates ve tatlı mısırla zenginleştirilmiş pratik ve renkli ıspanak sote.",
+        "servings": 2, "prep_min": 15, "difficulty": "Kolay", "calories": 225, "emoji": "🥗",
+        "moods": {"enerjik": 0.93, "mutlu": 0.82, "yorgun": 0.85, "stresli": 0.77, "uzgun": 0.68},
+        "ingredients": [
+            ("Ispanak", 0.35, "kg", False),
+            ("Yeşil Biber", 2, "adet", False),
+            ("Domates", 1, "adet", False),
+            ("Konserve Mısır", 0.1, "kg", False),
+            ("Tereyağı", 1, "yemek kaşığı", False),
+        ],
+        "steps": [
+            (1, "Tereyağında doğranmış yeşil biberleri 2 dakika soteleyin.", 120, "Biberler hafif yumuşayınca aroması ortaya çıkar."),
+            (2, "Doğranmış domates ve ıspanakları tavaya ekleyip suyunu çekene kadar 6 dakika pişirin.", 360, "Orta ateşte kapağı açık pişirirseniz sulanmaz."),
+            (3, "Süzülmüş konserve mısırı, tuz ve karabiberi ekleyip 2 dakika daha çevirerek servis edin.", 120, "Üzerine rendelenmiş kaşar serpebilirsiniz."),
         ],
     },
     {
@@ -453,7 +546,7 @@ RECIPES_SEED = [
         ],
     },
     {
-        "title": "FırınSız Anne Sütlacı",
+        "title": "Fırınsız Anne Sütlacı",
         "category": "Tatlı",
         "description": "Tam kıvamında süt ve pirinçle pişen hafif, geleneksel Türk sütlü tatlısı.",
         "servings": 4, "prep_min": 35, "difficulty": "Kolay", "calories": 295, "emoji": "🍮",
@@ -608,10 +701,87 @@ RECIPES_SEED = [
 ]
 
 
+def _sync_survey_and_recipes(db: Session) -> None:
+    """Mevcut veritabanında yeni anket başlık/kategorilerini ve eklenen çekirdek tarifleri eşitler."""
+    changed = False
+    for code, mood, text, opts, order in SURVEY_QUESTIONS:
+        sq = db.query(SurveyQuestion).filter(SurveyQuestion.code == code).first()
+        if sq is None:
+            db.add(
+                SurveyQuestion(
+                    code=code,
+                    mood=mood,
+                    question_text=text,
+                    options_json=opts,
+                    display_order=order,
+                )
+            )
+            changed = True
+        elif sq.question_text != text or sq.options_json != opts or sq.display_order != order:
+            sq.question_text = text
+            sq.options_json = opts
+            sq.display_order = order
+            changed = True
+
+    ing_by_name = {ing.name: ing for ing in db.query(Ingredient).all()}
+    for name, _, _, _, is_staple, _, _, _ in INGREDIENTS_DATA:
+        ing_obj = ing_by_name.get(name)
+        if ing_obj is not None and bool(ing_obj.is_pantry_staple) != bool(is_staple):
+            ing_obj.is_pantry_staple = is_staple
+            changed = True
+
+    existing_titles = {r.title for r in db.query(Recipe.title).all()}
+
+    for r_data in RECIPES_SEED:
+        if r_data["title"] in existing_titles:
+            continue
+        rec = Recipe(
+            title=r_data["title"],
+            category=r_data["category"],
+            description=r_data["description"],
+            servings=r_data["servings"],
+            prep_min=r_data["prep_min"],
+            difficulty=r_data["difficulty"],
+            calories=r_data["calories"],
+            image_emoji=r_data["emoji"],
+        )
+        db.add(rec)
+        db.flush()
+        for ing_name, qty, unit, is_opt in r_data["ingredients"]:
+            ing_obj = ing_by_name.get(ing_name)
+            if ing_obj:
+                db.add(
+                    RecipeIngredient(
+                        recipe_id=rec.id,
+                        ingredient_id=ing_obj.id,
+                        quantity=qty,
+                        unit=unit,
+                        is_optional=is_opt,
+                    )
+                )
+        for step_no, instr, timer_s, tip in r_data["steps"]:
+            db.add(
+                RecipeStep(
+                    recipe_id=rec.id,
+                    step_no=step_no,
+                    instruction=instr,
+                    timer_sec=timer_s,
+                    tip=tip,
+                )
+            )
+        for mood_key, m_score in r_data["moods"].items():
+            db.add(RecipeMoodTag(recipe_id=rec.id, mood=mood_key, score=m_score))
+        changed = True
+
+    if changed:
+        db.commit()
+
+
 def seed_database_if_empty(db: Session) -> Dict[str, int]:
     """Veritabanı boşsa tüm başlangıç verilerini (kullanıcı, anket, malzeme, market, tarif) yükler."""
     existing_ing_count = db.query(Ingredient).count()
     if existing_ing_count > 0:
+        _sync_survey_and_recipes(db)
         return {"seeded": 0, "ingredients": existing_ing_count, "recipes": db.query(Recipe).count()}
 
     now = datetime.now(timezone.utc)

@@ -66,6 +66,7 @@ class CookingStepGuideOut(BaseModel):
     chef_tip: Optional[str] = None
     timer_sec: Optional[int] = None
     llm_source: str  # ollama | local_smart_fallback
+    ingredients: List[RecipeIngredientOut] = Field(default_factory=list)
     qa_history: List[Dict[str, Any]] = Field(default_factory=list)
 
 
@@ -76,6 +77,7 @@ class CookingAskResponse(BaseModel):
     answer: str
     safety_filtered: bool = False
     llm_source: str
+    qa_history: List[Dict[str, Any]] = Field(default_factory=list)
 
 
 class RecommendationRequest(BaseModel):

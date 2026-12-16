@@ -181,3 +181,27 @@ def test_yunus_recipes_and_interactive_cooking_session_with_allergen_guard(clien
     )
     assert ask_allergen.status_code == 200
     assert ask_allergen.json()["safety_filtered"] is True
+    assert len(ask_allergen.json()["qa_history"]) >= 2
+
+
+def test_ai_latency_circuit_breaker_and_blacklist_deduplication(client):
+    import time
+
+    headers = _auth_headers(client)
+    # 1. Kara liste yinelenme koruması
+    r1 = client.post("/blacklist", headers=headers, json={"allergen_tag": "susam", "reason": "alerji"})
+    r2 = client.post("/blacklist", headers=headers, json={"allergen_tag": "susam", "reason": "alerji"})
+    assert r1.status_code == 201 and r2.status_code == 201
+    assert r1.json()["id"] == r2.json()["id"]
+
+    # 2. Pişirme rehberi 4 ardışık AI çağrısı 16s yerine < 2.0s içinde tamamlanmalı
+    recipes = client.get("/recipes").json()
+    t0 = time.perf_counter()
+    cs = client.post("/cooking-sessions", headers=headers, json={"recipe_id": recipes[0]["id"]})
+    sid = cs.json()["session_id"]
+    client.post(f"/cooking-sessions/{sid}/next", headers=headers)
+    ask = client.post(f"/cooking-sessions/{sid}/ask", headers=headers, json={"question": "Ateş nasıl olmalı?"})
+    client.get(f"/cooking-sessions/{sid}", headers=headers)
+    elapsed = time.perf_counter() - t0
+    assert ask.status_code == 200
+    assert elapsed < 2.0, f"AI pişirme oturumu akışı çok yavaş: {elapsed:.2f}s"

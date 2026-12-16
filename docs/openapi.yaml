@@ -841,6 +841,12 @@ components:
         llm_source:
           type: string
           title: Llm Source
+        qa_history:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Qa History
       type: object
       required:
       - session_id

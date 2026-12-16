@@ -56,10 +56,11 @@ class _CookingGuideScreenState extends ConsumerState<CookingGuideScreen> {
     final q = _askCtrl.text.trim();
     if (q.isEmpty || _session == null) return;
     final sid = _session!['session_id'];
-    await ref.read(dioClientProvider).post('/cooking-sessions/$sid/ask', data: {'question': q});
-    final refreshed = await ref.read(dioClientProvider).get('/cooking-sessions/$sid');
+    final resp = await ref.read(dioClientProvider).post('/cooking-sessions/$sid/ask', data: {'question': q});
     _askCtrl.clear();
-    _applySession(refreshed.data as Map<String, dynamic>);
+    final updated = Map<String, dynamic>.from(_session!);
+    updated['qa_history'] = resp.data['qa_history'] as List<dynamic>;
+    setState(() => _session = updated);
   }
 
   void _toggleTimer() {
@@ -84,6 +85,7 @@ class _CookingGuideScreenState extends ConsumerState<CookingGuideScreen> {
 
     final cur = cs['current_step'] as int;
     final tot = cs['total_steps'] as int;
+    final ings = (cs['ingredients'] as List<dynamic>?) ?? [];
     final qa = cs['qa_history'] as List<dynamic>;
 
     return Scaffold(
@@ -113,6 +115,17 @@ class _CookingGuideScreenState extends ConsumerState<CookingGuideScreen> {
                 Expanded(child: FilledButton(onPressed: () => _stepAction('next'), child: const Text('Sonraki Adım'))),
               ],
             ),
+            if (ings.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              const Text('Malzemeler', style: TextStyle(fontWeight: FontWeight.bold)),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: ings
+                    .map((i) => Chip(label: Text('${i['name']}: ${i['quantity']} ${i['unit']}')))
+                    .toList(),
+              ),
+            ],
             const Divider(height: 24),
             Row(
               children: [

@@ -60,6 +60,19 @@ def add_blacklist_item(
         raise HTTPException(status_code=404, detail="Belirtilen tarif bulunamadı.")
 
     clean_tag = payload.allergen_tag.strip().lower() if payload.allergen_tag else None
+    existing = db.scalar(
+        select(BlacklistItem)
+        .options(joinedload(BlacklistItem.ingredient), joinedload(BlacklistItem.recipe))
+        .where(
+            BlacklistItem.user_id == current_user.id,
+            BlacklistItem.ingredient_id == payload.ingredient_id,
+            BlacklistItem.recipe_id == payload.recipe_id,
+            BlacklistItem.allergen_tag == clean_tag,
+        )
+    )
+    if existing is not None:
+        return _to_out(existing)
+
     item = BlacklistItem(
         user_id=current_user.id,
         ingredient_id=payload.ingredient_id,

@@ -8,6 +8,7 @@ const state = {
   allIngredients: [],
   surveyQuestions: [],
   surveySelections: {},
+  onboardingStep: 0,
   budgetCart: [],
   activeSession: null,
   timerRemaining: 0,
@@ -17,8 +18,8 @@ const state = {
 };
 
 const QUICK_ING_PICKS = [
-  "Yumurta", "Domates", "Yeşil Biber", "Süt", "Makarna",
-  "Pirinç", "Tavuk Göğsü", "Yoğurt", "Patates", "Kuru Soğan",
+  "Yumurta", "Domates", "Yeşil Biber", "Süt", "Toz Şeker", "Un", "Kakao", "Bitter Çikolata",
+  "Makarna", "Pirinç", "Tavuk Göğsü", "Yoğurt", "Patates", "Kuru Soğan",
   "Tereyağı", "Domates Salçası", "Kaşar Peyniri", "Kırmızı Mercimek", "Muz", "Yulaf Ezmesi"
 ];
 
@@ -35,9 +36,12 @@ function logApiCall(method, path, status, ms) {
   if (!stream) return;
   const div = document.createElement("div");
   div.className = "log-entry";
-  const color = status < 400 ? "#4ade80" : "#f87171";
-  div.innerHTML = `<span style="color:${color};font-weight:700">${method}</span> ${path} → <strong>${status}</strong> (${ms}ms)`;
+  const color = status < 400 ? "var(--sage)" : "var(--danger)";
+  div.innerHTML = `<span><strong style="color:${color}">${method}</strong> ${path}</span><strong>${status} (${ms} ms)</strong>`;
   stream.prepend(div);
+
+  const badge = document.getElementById("avgLatencyBadge");
+  if (badge) badge.textContent = `Son yanıt: ${ms} ms`;
 }
 
 async function apiFetch(path, options = {}) {
@@ -56,12 +60,21 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
+function scrollScreenToTop() {
+  const appScreen = document.getElementById("appScreen");
+  if (appScreen) appScreen.scrollTop = 0;
+  document.querySelectorAll(".screen-view").forEach((s) => (s.scrollTop = 0));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 function switchScreen(screenId) {
   document.querySelectorAll(".screen-view").forEach((s) => s.classList.remove("active"));
   document.getElementById(screenId)?.classList.add("active");
   document.querySelectorAll(".nav-item").forEach((b) => {
     b.classList.toggle("active", b.dataset.target === screenId);
   });
+  scrollScreenToTop();
+  requestAnimationFrame(scrollScreenToTop);
 }
 
 function updateAuthUI() {
@@ -167,9 +180,9 @@ async function runRecommendations() {
 
     res.recommendations.forEach((r) => {
       const missingHtml = r.missing_ingredients.length
-        ? `<div class="missing-alert">🛒 <strong>Eksik (${r.missing_ingredients.length}):</strong> ${r.missing_ingredients
-            .map((m) => `${m.name} (~${m.estimated_cost_tl.toFixed(2)} ₺${m.cheapest_market ? " · " + m.cheapest_market : ""})`)
-            .join(", ")} — <strong>Toplam: ${r.estimated_missing_cost_tl.toFixed(2)} ₺</strong></div>`
+        ? `<div class="missing-alert">🛒 <strong>Eksik Market Paketi (${r.missing_ingredients.length}):</strong> ${r.missing_ingredients
+            .map((m) => `${m.cheapest_product || m.name} (${m.estimated_cost_tl.toFixed(2)} ₺${m.cheapest_market ? " · " + m.cheapest_market : ""})`)
+            .join(", ")} — <strong>Market Toplamı: ${r.estimated_missing_cost_tl.toFixed(2)} ₺</strong></div>`
         : `<div class="missing-alert" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534">✅ Evdeki malzemelerinizle ek masrafsız (0 ₺) hemen pişirebilirsiniz!</div>`;
 
       const card = document.createElement("div");
@@ -188,8 +201,7 @@ async function runRecommendations() {
         <div class="rc-why">💡 ${r.explanation}</div>
         ${missingHtml}
         <div class="rc-actions">
-          <button class="primary-btn" data-cook="${r.recipe_id}">👨‍🍳 Adım Adım Pişir</button>
-          <button class="secondary-btn" data-detail="${r.recipe_id}">Detay</button>
+          <button class="primary-btn tactile-btn" data-cook="${r.recipe_id}">👨‍🍳 Adım Adım Pişir</button>
           <div class="star-bar" data-rec="${r.recipe_id}" title="Öneriyi Puanla">
             ${[1, 2, 3, 4, 5].map((s) => `<button class="star-btn" data-star="${s}">⭐</button>`).join("")}
           </div>
@@ -200,9 +212,6 @@ async function runRecommendations() {
 
     container.querySelectorAll("button[data-cook]").forEach((b) => {
       b.onclick = () => startCookingSession(Number(b.dataset.cook));
-    });
-    container.querySelectorAll("button[data-detail]").forEach((b) => {
-      b.onclick = () => openRecipeDetail(Number(b.dataset.detail));
     });
     container.querySelectorAll(".star-bar").forEach((bar) => {
       const recipeId = Number(bar.dataset.rec);
@@ -243,17 +252,13 @@ async function loadAllRecipes(q = "") {
       </div>
       <p class="muted-text">${r.description}</p>
       <div class="rc-actions">
-        <button class="primary-btn" data-start-cook="${r.id}">👨‍🍳 Adım Adım Başla</button>
-        <button class="secondary-btn" data-open-det="${r.id}">Malzemeler & Adımlar</button>
+        <button class="primary-btn tactile-btn" data-start-cook="${r.id}">👨‍🍳 Adım Adım Başla</button>
       </div>
     `;
     wrap.appendChild(div);
   });
   wrap.querySelectorAll("[data-start-cook]").forEach((b) => {
     b.onclick = () => startCookingSession(Number(b.dataset.startCook));
-  });
-  wrap.querySelectorAll("[data-open-det]").forEach((b) => {
-    b.onclick = () => openRecipeDetail(Number(b.dataset.openDet));
   });
 }
 
@@ -306,6 +311,8 @@ function renderCookingSession(cs) {
   state.activeSession = cs;
   stopTimer();
   document.getElementById("activeSessionPanel").classList.remove("hidden");
+  scrollScreenToTop();
+  requestAnimationFrame(scrollScreenToTop);
   document.getElementById("sessionRecipeTitle").textContent = cs.recipe_title;
   document.getElementById("stepCounterText").textContent =
     cs.status === "completed" ? `🎉 Tamamlandı (${cs.total_steps}/${cs.total_steps})` : `Adım ${cs.current_step} / ${cs.total_steps}`;
@@ -332,6 +339,29 @@ function renderCookingSession(cs) {
     timerWidget.classList.add("hidden");
   }
 
+  const ingListEl = document.getElementById("sessionIngredientsList");
+  if (ingListEl) {
+    ingListEl.innerHTML = (cs.ingredients || [])
+      .map(
+        (i) => `
+        <li class="session-ing-item" onclick="this.classList.toggle('checked')">
+          <span>${i.name}${i.is_optional ? " <em style='color:var(--muted)'>(isteğe bağlı)</em>" : ""}</span>
+          <span class="session-ing-qty">${i.quantity} ${i.unit}</span>
+        </li>`
+      )
+      .join("");
+  }
+
+  const prevBtn = document.getElementById("prevStepBtn");
+  const nextBtn = document.getElementById("nextStepBtn");
+  if (prevBtn) {
+    prevBtn.disabled = cs.current_step <= 1;
+    prevBtn.style.opacity = cs.current_step <= 1 ? "0.45" : "1";
+  }
+  if (nextBtn) {
+    nextBtn.textContent = cs.current_step >= cs.total_steps ? "Bitir ✓" : "Sonraki adım";
+  }
+
   const qaList = document.getElementById("qaHistoryList");
   qaList.innerHTML = (cs.qa_history || [])
     .slice()
@@ -356,6 +386,19 @@ async function startCookingSession(recipeId) {
   showToast("Adım adım pişirme rehberi başlatıldı!");
 }
 
+const EXTRA_BLACKLIST_INGREDIENTS = [
+  "Acı Biber", "Antep Fıstığı", "Avokado", "Badem", "Barbunya", "Bezelye", "Biber Salçası",
+  "Brokoli", "Cheddar Peyniri", "Çilek", "Dana Eti", "Dereotu", "Dolmalık Fıstık", "Elma",
+  "Fındık", "Galeta Unu", "Hamsi", "Hardal", "Haşhaş", "Hindi", "Hurma", "İncir", "Kabak",
+  "Kabartma Tozu", "Kaju", "Kapya Biber", "Karides", "Karnabahar", "Kefir", "Kekik", "Kereviz",
+  "Ketçap", "Kırmızı Biber", "Kimyon", "Kinoa", "Kivi", "Köri", "Kuru Fasulye", "Kuru Nane",
+  "Kuş Üzümü", "Kuzu Eti", "Labne", "Lahana", "Lavaş", "Lor Peyniri", "Marul", "Maya",
+  "Mayonez", "Mısır Nişastası", "Midye", "Mozzarella", "Nar Ekşisi", "Pastırma", "Pekmez",
+  "Pırasa", "Portakal", "Pul Biber", "Roka", "Salam", "Semizotu", "Sirke", "Soğan", "Somon",
+  "Sosis", "Soya Sosu", "Sumak", "Susam", "Tarçın", "Taze Fasulye", "Taze Nane", "Taze Soğan",
+  "Turşu", "Üzüm", "Vanilya", "Yeşil Mercimek", "Yufka", "Zencefil", "Zerdeçal", "Zeytin",
+];
+
 // --- 4. MARKET & BÜTÇE ---
 async function loadIngredientsCatalog() {
   const items = await apiFetch("/market/ingredients");
@@ -364,10 +407,49 @@ async function loadIngredientsCatalog() {
   const dl = document.getElementById("ingAutocomplete");
   dl.innerHTML = items.map((i) => `<option value="${i.ingredient_name}"></option>`).join("");
 
-  const sel = document.getElementById("blIngredientSelect");
-  sel.innerHTML =
-    `<option value="">-- Malzeme Seçin (veya aşağıdan alerjen) --</option>` +
-    items.map((i) => `<option value="${i.ingredient_id}">${i.ingredient_name} (${i.category})</option>`).join("");
+  const targetSel = document.getElementById("blTargetSelect");
+  if (targetSel) {
+    const oldGroup = targetSel.querySelector('optgroup[data-all-ings="1"]');
+    if (oldGroup) oldGroup.remove();
+
+    const merged = [];
+    const seenLower = new Set();
+
+    items.forEach((i) => {
+      const low = i.ingredient_name.toLowerCase();
+      seenLower.add(low);
+      merged.push({
+        value: `ing:${i.ingredient_id}`,
+        label: i.ingredient_name,
+        sortKey: i.ingredient_name,
+      });
+    });
+
+    EXTRA_BLACKLIST_INGREDIENTS.forEach((name) => {
+      const low = name.toLowerCase();
+      if (!seenLower.has(low)) {
+        seenLower.add(low);
+        merged.push({
+          value: `tag:${low}`,
+          label: name,
+          sortKey: name,
+        });
+      }
+    });
+
+    merged.sort((a, b) => a.sortKey.localeCompare(b.sortKey, "tr"));
+
+    const grp = document.createElement("optgroup");
+    grp.label = `Tüm Malzemeler (${merged.length} adet · Temel Kiler Dahil)`;
+    grp.setAttribute("data-all-ings", "1");
+    merged.forEach((entry) => {
+      const opt = document.createElement("option");
+      opt.value = entry.value;
+      opt.textContent = entry.label;
+      grp.appendChild(opt);
+    });
+    targetSel.appendChild(grp);
+  }
 }
 
 function renderBudgetCart() {
@@ -391,9 +473,13 @@ function renderBudgetCart() {
 }
 
 async function searchMarket(query) {
-  const res = await apiFetch(`/market/search?q=${encodeURIComponent(query)}`);
+  const res = await apiFetch(`/market/search?q=${encodeURIComponent((query || "").trim())}`);
   const wrap = document.getElementById("marketResultsList");
   wrap.innerHTML = "";
+  if (!res.items.length) {
+    wrap.innerHTML = `<div class="surface-card"><p class="muted-text">Aramanızla eşleşen ürün bulunamadı.</p></div>`;
+    return;
+  }
   res.items.forEach((item) => {
     const div = document.createElement("div");
     div.className = "recipe-card";
@@ -505,26 +591,76 @@ async function loadSurveyData() {
   });
 }
 
+// --- İLK KAYIT ADIM ADIM ANKET SİHİRBAZI (HER SORU TEK EKRAN) ---
+function renderOnboardingStep() {
+  const qs = state.surveyQuestions || [];
+  if (!qs.length) {
+    document.getElementById("bottomNav").classList.remove("hidden");
+    switchScreen("screen-recommend");
+    return;
+  }
+  const idx = Math.max(0, Math.min(state.onboardingStep, qs.length - 1));
+  state.onboardingStep = idx;
+  const q = qs[idx];
+  const selected = state.surveySelections[q.id] || [];
+
+  document.getElementById("onboardingStepCounter").textContent = `Soru ${idx + 1} / ${qs.length}`;
+  document.getElementById("onboardingProgressFill").style.width = `${Math.round(((idx + 1) / qs.length) * 100)}%`;
+  document.getElementById("onboardingQuestionText").textContent = q.question_text;
+
+  const optsWrap = document.getElementById("onboardingOptionsWrap");
+  optsWrap.innerHTML = q.options_json
+    .map(
+      (opt) =>
+        `<button type="button" class="survey-opt ${selected.includes(opt) ? "selected" : ""}" data-opt="${opt}">${opt}</button>`
+    )
+    .join("");
+
+  optsWrap.querySelectorAll(".survey-opt").forEach((btn) => {
+    btn.onclick = () => {
+      btn.classList.toggle("selected");
+      const chosen = Array.from(optsWrap.querySelectorAll(".survey-opt.selected")).map((x) => x.dataset.opt);
+      state.surveySelections[q.id] = chosen;
+    };
+  });
+
+  const prevBtn = document.getElementById("onboardingPrevBtn");
+  const nextBtn = document.getElementById("onboardingNextBtn");
+  prevBtn.disabled = idx === 0;
+  prevBtn.style.opacity = idx === 0 ? "0.45" : "1";
+  nextBtn.textContent = idx === qs.length - 1 ? "Tamamla ve Başla ✓" : "İleri →";
+}
+
+function openOnboardingSurvey() {
+  state.onboardingStep = 0;
+  document.getElementById("bottomNav").classList.add("hidden");
+  renderOnboardingStep();
+  switchScreen("screen-onboarding-survey");
+}
+
 // --- ML METRİKLERİ PANELİ ---
 async function loadMlMetrics() {
   try {
     const m = await apiFetch("/recommendations/metrics");
     const box = document.getElementById("mlMetricsBox");
     const f1 = m.mood_classifier?.macro_f1 ?? "-";
+    const datasetSize = m.mood_classifier?.dataset_size ?? "-";
     const ndcg = m.ranker?.ndcg_at_5 ?? "-";
+    const rankerPairs = m.ranker?.total_pairs ?? "-";
     const rubric = m.llm_guide?.finetuned_scores_1_to_5?.adimla_tutarlilik ?? "-";
+    const llmTrain = m.llm_guide?.train_examples ?? "-";
     box.innerHTML = `
       <div class="metric-tile">
         <span class="metric-val">${f1}</span>
-        <span class="metric-lbl">B1 Duygu Macro F1 (425 tarif)</span>
+        <span class="metric-lbl">B1 Duygu Macro F1 (${datasetSize} tarif)</span>
       </div>
       <div class="metric-tile">
         <span class="metric-val">${ndcg}</span>
-        <span class="metric-lbl">B2 Sıralama NDCG@5</span>
+        <span class="metric-lbl">B2 Sıralama NDCG@5 (${rankerPairs} örnek)</span>
       </div>
       <div class="metric-tile">
         <span class="metric-val">${rubric}/5</span>
-        <span class="metric-lbl">C LLM Tutarlılık (0 Sızıntı)</span>
+        <span class="metric-lbl">C LLM Tutarlılık (${llmTrain} örnek · 0 Sızıntı)</span>
       </div>
     `;
   } catch (_) {}
@@ -536,6 +672,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     const d = new Date();
     document.getElementById("clockText").textContent = d.toTimeString().slice(0, 5);
   }, 15000);
+
+  document.getElementById("themeToggleBtn").onclick = () => {
+    const html = document.documentElement;
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("tc_theme", next);
+    document.getElementById("themeToggleBtn").textContent = next === "dark" ? "☀️ Tema" : "🌙 Tema";
+  };
+  const savedTheme = localStorage.getItem("tc_theme");
+  if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.getElementById("themeToggleBtn").textContent = "☀️ Tema";
+  }
 
   document.getElementById("toggleFrameBtn").onclick = () => {
     document.getElementById("workspaceShell").classList.toggle("fullscreen-mode");
@@ -581,11 +730,48 @@ document.addEventListener("DOMContentLoaded", async () => {
       localStorage.setItem("tc_jwt", state.token);
       updateAuthUI();
       await loadPostAuthData();
-      switchScreen("screen-profile");
-      showToast("Kayıt başarılı! Açılış anketini ve alerjenlerinizi seçebilirsiniz.");
+      openOnboardingSurvey();
+      showToast("Kayıt başarılı! 5 kısa soruyla damak zevkini tanıyalım.");
     } catch (err) {
       showToast(err.message);
     }
+  };
+
+  document.getElementById("onboardingPrevBtn").onclick = () => {
+    if (state.onboardingStep > 0) {
+      state.onboardingStep -= 1;
+      renderOnboardingStep();
+    }
+  };
+
+  document.getElementById("onboardingNextBtn").onclick = async () => {
+    const qs = state.surveyQuestions || [];
+    if (state.onboardingStep < qs.length - 1) {
+      state.onboardingStep += 1;
+      renderOnboardingStep();
+      return;
+    }
+    try {
+      const answers = qs.map((q) => ({
+        question_id: q.id,
+        mood: q.mood,
+        preferred_categories: state.surveySelections[q.id] || [],
+        avoid_categories: [],
+      }));
+      await apiFetch("/survey", { method: "POST", body: JSON.stringify({ answers }) });
+      await loadSurveyData();
+      document.getElementById("bottomNav").classList.remove("hidden");
+      switchScreen("screen-recommend");
+      showToast("Tercihlerin kaydedildi! Sana özel önerilere hazırsın.");
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
+
+  document.getElementById("onboardingSkipBtn").onclick = () => {
+    document.getElementById("bottomNav").classList.remove("hidden");
+    switchScreen("screen-recommend");
+    showToast("Anketi dilediğin zaman Profil sekmesinden tamamlayabilirsin.");
   };
 
   document.getElementById("logoutBtn").onclick = () => {
@@ -641,7 +827,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
   document.getElementById("nextStepBtn").onclick = async () => {
     if (!state.activeSession) return;
+    const isFinishing = state.activeSession.current_step >= state.activeSession.total_steps;
     const cs = await apiFetch(`/cooking-sessions/${state.activeSession.session_id}/next`, { method: "POST" });
+    if (isFinishing || cs.status === "completed") {
+      stopTimer();
+      state.activeSession = null;
+      document.getElementById("activeSessionPanel").classList.add("hidden");
+      scrollScreenToTop();
+      showToast(`🎉 Afiyet olsun! ${cs.recipe_title} tamamlandı.`);
+      return;
+    }
     renderCookingSession(cs);
   };
   document.getElementById("prevStepBtn").onclick = async () => {
@@ -674,17 +869,52 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function submitChefQuestion(qText) {
     if (!state.activeSession || !qText.trim()) return;
-    await apiFetch(`/cooking-sessions/${state.activeSession.session_id}/ask`, {
-      method: "POST",
-      body: JSON.stringify({ question: qText.trim() }),
-    });
-    const refreshed = await apiFetch(`/cooking-sessions/${state.activeSession.session_id}`);
-    renderCookingSession(refreshed);
-    document.getElementById("askChefInput").value = "";
+    const chips = document.querySelectorAll(".q-chip");
+    chips.forEach((c) => (c.disabled = true));
+    try {
+      const res = await apiFetch(`/cooking-sessions/${state.activeSession.session_id}/ask`, {
+        method: "POST",
+        body: JSON.stringify({ question: qText.trim() }),
+      });
+      state.activeSession.qa_history = res.qa_history || [
+        ...(state.activeSession.qa_history || []),
+        {
+          step_no: res.step_no,
+          question: res.question,
+          answer: res.answer,
+          safety_filtered: res.safety_filtered,
+          llm_source: res.llm_source,
+        },
+      ];
+      const prevBtn = document.getElementById("prevStepBtn");
+  const nextBtn = document.getElementById("nextStepBtn");
+  if (prevBtn) {
+    prevBtn.disabled = cs.current_step <= 1;
+    prevBtn.style.opacity = cs.current_step <= 1 ? "0.45" : "1";
+  }
+  if (nextBtn) {
+    nextBtn.textContent = cs.current_step >= cs.total_steps ? "Bitir ✓" : "Sonraki adım";
   }
 
-  document.getElementById("askChefBtn").onclick = () =>
-    submitChefQuestion(document.getElementById("askChefInput").value);
+  const qaList = document.getElementById("qaHistoryList");
+      qaList.innerHTML = state.activeSession.qa_history
+        .slice()
+        .reverse()
+        .map(
+          (item) => `
+          <div class="qa-item">
+            <strong>Soru (Adım ${item.step_no}): ${item.question}</strong>
+            <span>${item.answer}</span>
+          </div>`
+        )
+        .join("");
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      chips.forEach((c) => (c.disabled = false));
+    }
+  }
+
   document.querySelectorAll(".q-chip").forEach((qc) => {
     qc.onclick = () => submitChefQuestion(qc.dataset.q);
   });
@@ -692,8 +922,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("recipeSearchInput").oninput = (e) => loadAllRecipes(e.target.value);
 
   // Market & Bütçe Kontrolleri
-  document.getElementById("marketSearchBtn").onclick = () =>
-    searchMarket(document.getElementById("marketSearchInput").value);
+  let marketSearchTimer = null;
+  const marketInput = document.getElementById("marketSearchInput");
+  document.getElementById("marketSearchBtn").onclick = () => searchMarket(marketInput.value);
+  marketInput.onkeydown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      searchMarket(marketInput.value);
+    }
+  };
+  marketInput.oninput = () => {
+    clearTimeout(marketSearchTimer);
+    marketSearchTimer = setTimeout(() => searchMarket(marketInput.value), 180);
+  };
   document.getElementById("clearBudgetCartBtn").onclick = () => {
     state.budgetCart = [];
     renderBudgetCart();
@@ -713,28 +954,40 @@ document.addEventListener("DOMContentLoaded", async () => {
     out.classList.remove("hidden");
     out.classList.toggle("over", !res.within_budget);
     out.innerHTML = `
-      <strong>Toplam Tahmini Maliyet: ${res.total_estimated_cost_tl.toFixed(2)} ₺</strong>
-      (Market Paket Toplamı: ${res.package_purchase_total_tl.toFixed(2)} ₺)<br/>
+      <strong>Toplam Market Paket Maliyeti: ${res.total_estimated_cost_tl.toFixed(2)} ₺</strong><br/>
       Durum: ${res.within_budget ? `✅ Bütçe dahilinde! Kalan: ${res.remaining_budget_tl.toFixed(2)} ₺` : `⚠️ Bütçeyi ${Math.abs(res.remaining_budget_tl).toFixed(2)} ₺ aşıyor!`}
     `;
   };
 
   // Kara Liste & Anket Kayıt
   document.getElementById("addBlacklistBtn").onclick = async () => {
-    const ingVal = document.getElementById("blIngredientSelect").value;
-    const tagVal = document.getElementById("blAllergenSelect").value;
+    const targetVal = document.getElementById("blTargetSelect").value;
     const reason = document.getElementById("blReasonSelect").value;
+
+    let finalIngId = null;
+    let tagVal = null;
+
+    if (targetVal.startsWith("ing:")) {
+      finalIngId = Number(targetVal.slice(4));
+    } else if (targetVal.startsWith("tag:")) {
+      tagVal = targetVal.slice(4);
+    }
+
+    if (!finalIngId && !tagVal) {
+      showToast("Lütfen listeden bir malzeme veya alerjen seçin.");
+      return;
+    }
+
     try {
       await apiFetch("/blacklist", {
         method: "POST",
         body: JSON.stringify({
-          ingredient_id: ingVal ? Number(ingVal) : null,
+          ingredient_id: finalIngId,
           allergen_tag: tagVal || null,
           reason,
         }),
       });
-      document.getElementById("blIngredientSelect").value = "";
-      document.getElementById("blAllergenSelect").value = "";
+      document.getElementById("blTargetSelect").value = "";
       await loadBlacklist();
       showToast("Kara listeye eklendi; öneri filtresi güncellendi.");
     } catch (err) {
@@ -750,10 +1003,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       avoid_categories: [],
     }));
     await apiFetch("/survey", { method: "POST", body: JSON.stringify({ answers }) });
-    showToast("Anket tercihleriniz kaydedildi!");
+    showToast("Anket tercihleriniz kaydedildi! Ana sayfaya yönlendiriliyorsunuz...");
+    switchScreen("screen-recommend");
+    const appScreen = document.getElementById("appScreen");
+    if (appScreen) appScreen.scrollTop = 0;
   };
 
   await loadMlMetrics();
+  loadIngredientsCatalog().catch(() => {});
 
   // Varsa mevcut oturumu doğrula
   if (state.token) {

@@ -134,10 +134,6 @@ class _RecommendationScreenState extends ConsumerState<RecommendationScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        TextButton(
-                          onPressed: () => context.push('/recipes/${r['recipe_id']}'),
-                          child: const Text('Detay'),
-                        ),
                         FilledButton(
                           onPressed: () => context.push('/cooking/${r['recipe_id']}'),
                           child: const Text('Adım Adım Pişir'),

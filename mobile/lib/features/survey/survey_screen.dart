@@ -39,7 +39,7 @@ class _SurveyScreenState extends ConsumerState<SurveyScreen> {
       };
     }).toList();
     await dio.post('/survey', data: {'answers': payload});
-    if (mounted) context.go('/blacklist');
+    if (mounted) context.go('/recommendations');
   }
 
   @override

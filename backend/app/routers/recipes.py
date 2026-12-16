@@ -4,7 +4,7 @@ from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.ai.llm_guide import answer_cooking_question, narrate_cooking_step
 from app.database import get_db
@@ -31,15 +31,15 @@ def _load_recipe_full(db: Session, recipe_id: int) -> Recipe:
     recipe = db.scalar(
         select(Recipe)
         .options(
-            joinedload(Recipe.recipe_ingredients)
+            selectinload(Recipe.recipe_ingredients)
             .joinedload(RecipeIngredient.ingredient)
             .joinedload(Ingredient.price_info),
-            joinedload(Recipe.recipe_ingredients)
+            selectinload(Recipe.recipe_ingredients)
             .joinedload(RecipeIngredient.ingredient)
-            .joinedload(Ingredient.market_products)
+            .selectinload(Ingredient.market_products)
             .joinedload(MarketProduct.market),
-            joinedload(Recipe.steps),
-            joinedload(Recipe.mood_tags),
+            selectinload(Recipe.steps),
+            selectinload(Recipe.mood_tags),
         )
         .where(Recipe.id == recipe_id)
     )
@@ -111,18 +111,18 @@ def list_recipes(
     recipes = db.scalars(
         select(Recipe)
         .options(
-            joinedload(Recipe.recipe_ingredients)
+            selectinload(Recipe.recipe_ingredients)
             .joinedload(RecipeIngredient.ingredient)
             .joinedload(Ingredient.price_info),
-            joinedload(Recipe.recipe_ingredients)
+            selectinload(Recipe.recipe_ingredients)
             .joinedload(RecipeIngredient.ingredient)
-            .joinedload(Ingredient.market_products)
+            .selectinload(Ingredient.market_products)
             .joinedload(MarketProduct.market),
-            joinedload(Recipe.steps),
-            joinedload(Recipe.mood_tags),
+            selectinload(Recipe.steps),
+            selectinload(Recipe.mood_tags),
         )
         .order_by(Recipe.id.asc())
-    ).unique().all()
+    ).all()
 
     q_c = canonicalize_tr(q)
     filtered = []
@@ -167,6 +167,21 @@ def _build_session_guide_response(
         blacklist_items=list(blacklist_items),
     )
 
+    ing_outs = [
+        RecipeIngredientOut(
+            ingredient_id=ri.ingredient.id,
+            name=ri.ingredient.name,
+            canonical=ri.ingredient.canonical,
+            quantity=ri.quantity,
+            unit=ri.unit,
+            is_optional=ri.is_optional,
+            is_pantry_staple=ri.ingredient.is_pantry_staple,
+            allergen_tags=ri.ingredient.allergen_tags or [],
+        )
+        for ri in recipe.recipe_ingredients
+        if ri.ingredient is not None
+    ]
+
     return CookingStepGuideOut(
         session_id=session_obj.id,
         recipe_id=recipe.id,
@@ -179,6 +194,7 @@ def _build_session_guide_response(
         chef_tip=step.tip,
         timer_sec=step.timer_sec,
         llm_source=llm_src,
+        ingredients=ing_outs,
         qa_history=session_obj.qa_history_json or [],
     )
 
@@ -309,4 +325,5 @@ def ask_in_cooking_session(
         answer=answer,
         safety_filtered=filtered,
         llm_source=src,
+        qa_history=history,
     )

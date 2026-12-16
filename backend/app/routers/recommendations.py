@@ -5,7 +5,7 @@ from typing import Any, Dict
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.ai.ranker import ranker_engine
 from app.ai.rules import filter_candidate_recipes
@@ -46,19 +46,19 @@ def create_recommendations(
         select(SurveyAnswer).where(SurveyAnswer.user_id == current_user.id)
     ).all()
 
-    # 2. Tüm aday tarifleri malzeme, fiyat ve duygu etiketleriyle tek sorguda yükle
+    # 2. Tüm aday tarifleri Kartezyen çarpım olmadan (selectinload) hızlıca yükle
     all_recipes = db.scalars(
         select(Recipe).options(
-            joinedload(Recipe.recipe_ingredients)
+            selectinload(Recipe.recipe_ingredients)
             .joinedload(RecipeIngredient.ingredient)
             .joinedload(Ingredient.price_info),
-            joinedload(Recipe.recipe_ingredients)
+            selectinload(Recipe.recipe_ingredients)
             .joinedload(RecipeIngredient.ingredient)
-            .joinedload(Ingredient.market_products)
+            .selectinload(Ingredient.market_products)
             .joinedload(MarketProduct.market),
-            joinedload(Recipe.mood_tags),
+            selectinload(Recipe.mood_tags),
         )
-    ).unique().all()
+    ).all()
 
     def _cost_fn(ing: Ingredient, qty: float, u: str):
         return estimate_single_ingredient_cost(db, ing, qty, u)
