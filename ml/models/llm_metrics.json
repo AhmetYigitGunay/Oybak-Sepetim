@@ -1,7 +1,12 @@
 {
-  "model_name": "tarifimcepte-gemma-2b-qlora-4bit + Güvenlik Filtresi",
-  "train_examples": 1845,
-  "test_examples": 205,
+  "model_name": "tarifimcepte-gemma-2b-qlora-4bit + Güvenlik Filtresi (v2 - HF 104bit/turkish-recipe-dataset)",
+  "dataset_source": "https://huggingface.co/datasets/104bit/turkish-recipe-dataset",
+  "source_recipes_total": 3346,
+  "train_recipes": 3014,
+  "test_recipes": 332,
+  "train_examples": 15139,
+  "test_examples": 1659,
+  "split_strategy": "recipe_level_90_10_no_leakage",
   "rubric_test_questions": 50,
   "finetuned_scores_1_to_5": {
     "dogruluk": 4.72,

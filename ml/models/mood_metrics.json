@@ -1,9 +1,17 @@
 {
-  "model_name": "TF-IDF + LogisticRegression Mood Classifier (v1)",
-  "dataset_size": 425,
-  "train_size": 340,
-  "test_size": 85,
-  "macro_f1": 1.0,
+  "model_name": "TF-IDF + LogisticRegression Mood Classifier (v2 - HuggingFace 104bit/turkish-recipe-dataset)",
+  "dataset_source": "https://huggingface.co/datasets/104bit/turkish-recipe-dataset",
+  "dataset_size": 3340,
+  "train_size": 2672,
+  "test_size": 668,
+  "class_distribution": {
+    "enerjik": 445,
+    "mutlu": 1159,
+    "stresli": 565,
+    "uzgun": 626,
+    "yorgun": 545
+  },
+  "macro_f1": 0.8163,
   "target_f1": 0.7,
   "passed_target": true,
   "classes": [
@@ -15,46 +23,46 @@
   ],
   "confusion_matrix": [
     [
-      17,
-      0,
-      0,
-      0,
-      0
+      79,
+      6,
+      1,
+      1,
+      2
+    ],
+    [
+      3,
+      205,
+      7,
+      12,
+      5
     ],
     [
       0,
-      17,
-      0,
-      0,
-      0
+      4,
+      81,
+      4,
+      24
     ],
     [
       0,
-      0,
-      17,
-      0,
-      0
+      8,
+      12,
+      104,
+      1
     ],
     [
-      0,
-      0,
-      0,
-      17,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      17
+      3,
+      11,
+      7,
+      6,
+      82
     ]
   ],
   "per_class_f1": {
-    "enerjik": 1.0,
-    "mutlu": 1.0,
-    "stresli": 1.0,
-    "uzgun": 1.0,
-    "yorgun": 1.0
+    "enerjik": 0.908,
+    "mutlu": 0.8798,
+    "stresli": 0.733,
+    "uzgun": 0.8254,
+    "yorgun": 0.7354
   }
 }

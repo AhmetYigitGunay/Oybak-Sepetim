@@ -1,16 +1,17 @@
 {
-  "model_name": "GradientBoosting Recipe Ranker (v1)",
-  "total_scenarios": 64,
-  "total_pairs": 384,
-  "train_scenarios": 48,
-  "test_scenarios": 16,
-  "ndcg_at_5": 0.9965,
+  "model_name": "GradientBoosting Recipe Ranker (v2 - HuggingFace 104bit/turkish-recipe-dataset)",
+  "dataset_source": "https://huggingface.co/datasets/104bit/turkish-recipe-dataset",
+  "total_scenarios": 250,
+  "total_pairs": 2000,
+  "train_scenarios": 200,
+  "test_scenarios": 50,
+  "ndcg_at_5": 0.9966,
   "precision_at_5": 1.0,
   "feature_importances": {
-    "coverage_ratio": 0.4382,
-    "mood_match_score": 0.1994,
-    "survey_affinity_score": 0.1759,
-    "normalized_missing_cost": 0.1422,
-    "normalized_prep_time": 0.0443
+    "coverage_ratio": 0.634,
+    "mood_match_score": 0.1772,
+    "survey_affinity_score": 0.0493,
+    "normalized_missing_cost": 0.1342,
+    "normalized_prep_time": 0.0052
   }
 }
