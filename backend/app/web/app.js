@@ -886,17 +886,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           llm_source: res.llm_source,
         },
       ];
-      const prevBtn = document.getElementById("prevStepBtn");
-  const nextBtn = document.getElementById("nextStepBtn");
-  if (prevBtn) {
-    prevBtn.disabled = cs.current_step <= 1;
-    prevBtn.style.opacity = cs.current_step <= 1 ? "0.45" : "1";
-  }
-  if (nextBtn) {
-    nextBtn.textContent = cs.current_step >= cs.total_steps ? "Bitir ✓" : "Sonraki adım";
-  }
-
-  const qaList = document.getElementById("qaHistoryList");
+      const qaList = document.getElementById("qaHistoryList");
       qaList.innerHTML = state.activeSession.qa_history
         .slice()
         .reverse()
