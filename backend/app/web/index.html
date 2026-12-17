@@ -250,27 +250,11 @@
           <section id="screen-market" class="screen-view">
             <div class="surface-card">
               <h3>Market ortalama fiyat arama</h3>
-              <p class="muted-text">Migros, A101 ve CarrefourSA verilerinden birim normalize edilmiş (₺/kg, ₺/l, ₺/adet) fiyatlar.</p>
+              <p class="muted-text">7 zincir marketin (Migros, A101, CarrefourSA, BİM, ŞOK, Tarım Kredi, Hakmar) canlı paket ve birim fiyatları.</p>
               <div class="chip-input-row mt-8">
                 <input type="text" id="marketSearchInput" placeholder="Ürün ara (süt, tavuk, makarna, salça)..." />
                 <button type="button" class="primary-btn tactile-btn" id="marketSearchBtn">Ara</button>
               </div>
-            </div>
-
-            <div class="surface-card">
-              <div class="card-head">
-                <h3>Eksik sepet ve bütçe tahmini</h3>
-                <button type="button" class="text-btn" id="clearBudgetCartBtn">Temizle</button>
-              </div>
-              <div id="budgetCartItems" class="mini-cart-list">
-                <span class="muted-text">Aşağıdaki ürünlerden "Sepete ekle" ile anlık bütçe hesabı yapabilirsin.</span>
-              </div>
-              <div class="budget-row mt-8">
-                <label for="marketBudgetLimit">Bütçem (₺)</label>
-                <input type="number" id="marketBudgetLimit" value="120" min="10" step="10" />
-                <button type="button" class="secondary-btn tactile-btn" id="calcBudgetBtn">Hesapla</button>
-              </div>
-              <div id="budgetEstimateOutput" class="budget-result hidden"></div>
             </div>
 
             <div id="marketResultsList" class="results-stack"></div>
@@ -380,6 +364,6 @@
   </div>
 
   <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="/static/app.js?v=2026o"></script>
+  <script src="/static/app.js?v=2026p"></script>
 </body>
 </html>

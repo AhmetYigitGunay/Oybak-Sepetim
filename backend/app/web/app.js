@@ -452,25 +452,7 @@ async function loadIngredientsCatalog() {
   }
 }
 
-function renderBudgetCart() {
-  const wrap = document.getElementById("budgetCartItems");
-  if (!state.budgetCart.length) {
-    wrap.innerHTML = `<span class="muted-text">Aşağıdaki market listesinden "+ Sepete Ekle" ile maliyet testi yapabilirsiniz.</span>`;
-    return;
-  }
-  wrap.innerHTML = state.budgetCart
-    .map(
-      (c, idx) =>
-        `<span class="ing-chip">${c.name} (1 ${c.unit}) <button type="button" data-rmcart="${idx}">×</button></span>`
-    )
-    .join("");
-  wrap.querySelectorAll("[data-rmcart]").forEach((b) => {
-    b.onclick = () => {
-      state.budgetCart.splice(Number(b.dataset.rmcart), 1);
-      renderBudgetCart();
-    };
-  });
-}
+function renderBudgetCart() {}
 
 async function searchMarket(query) {
   const res = await apiFetch(`/market/search?q=${encodeURIComponent((query || "").trim())}`);
@@ -499,24 +481,8 @@ async function searchMarket(query) {
           )
           .join("")}
       </div>
-      <div class="rc-actions">
-        <button class="secondary-btn" data-add-budget="${item.ingredient_id}" data-ingname="${item.ingredient_name}" data-unit="${item.unit}">+ Bütçe Sepetine Ekle</button>
-      </div>
     `;
     wrap.appendChild(div);
-  });
-
-  wrap.querySelectorAll("[data-add-budget]").forEach((b) => {
-    b.onclick = () => {
-      state.budgetCart.push({
-        ingredient_id: Number(b.dataset.addBudget),
-        name: b.dataset.ingname,
-        quantity: 1,
-        unit: b.dataset.unit,
-      });
-      renderBudgetCart();
-      showToast(`${b.dataset.ingname} bütçe sepetine eklendi.`);
-    };
   });
 }
 
@@ -924,29 +890,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   marketInput.oninput = () => {
     clearTimeout(marketSearchTimer);
     marketSearchTimer = setTimeout(() => searchMarket(marketInput.value), 180);
-  };
-  document.getElementById("clearBudgetCartBtn").onclick = () => {
-    state.budgetCart = [];
-    renderBudgetCart();
-    document.getElementById("budgetEstimateOutput").classList.add("hidden");
-  };
-  document.getElementById("calcBudgetBtn").onclick = async () => {
-    if (!state.budgetCart.length) {
-      showToast("Önce listeden bütçe sepetine en az 1 ürün ekleyin.");
-      return;
-    }
-    const lim = Number(document.getElementById("marketBudgetLimit").value || 0);
-    const res = await apiFetch("/budget/estimate", {
-      method: "POST",
-      body: JSON.stringify({ items: state.budgetCart, budget_tl: lim }),
-    });
-    const out = document.getElementById("budgetEstimateOutput");
-    out.classList.remove("hidden");
-    out.classList.toggle("over", !res.within_budget);
-    out.innerHTML = `
-      <strong>Toplam Market Paket Maliyeti: ${res.total_estimated_cost_tl.toFixed(2)} ₺</strong><br/>
-      Durum: ${res.within_budget ? `✅ Bütçe dahilinde! Kalan: ${res.remaining_budget_tl.toFixed(2)} ₺` : `⚠️ Bütçeyi ${Math.abs(res.remaining_budget_tl).toFixed(2)} ₺ aşıyor!`}
-    `;
   };
 
   // Kara Liste & Anket Kayıt
