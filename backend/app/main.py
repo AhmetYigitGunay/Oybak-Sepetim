@@ -1,6 +1,10 @@
 """TarifimCepte — FastAPI Ana Uygulama Giriş Noktası (Backend + Swagger UI + Mobil Web Arayüzü)"""
 from contextlib import asynccontextmanager
+import logging
+import os
 from pathlib import Path
+import sys
+import threading
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,13 +13,33 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app.ai.ranker import ranker_engine
-from app.config import settings
+from app.config import REPO_ROOT, settings
 from app.database import Base, SessionLocal, engine
 import app.models  # noqa: F401
 from app.routers import auth, blacklist, market, recipes, recommendations, survey
 from app.services.seed import seed_database_if_empty
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
+logger = logging.getLogger("tarifimcepte.startup")
+
+
+def _refresh_live_market_prices_async() -> None:
+    """Proje her başladığında 7 zincir marketin canlı fiyatlarını arka planda günceller."""
+    try:
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from data_pipeline.run_pipeline import run_etl_pipeline
+
+        res = run_etl_pipeline(save_to_db=True)
+        sync = res.get("db_sync") or {}
+        logger.info(
+            "[Canlı Market Güncellemesi] %d market, %d malzeme, %d canlı ürün güncellendi.",
+            sync.get("markets_total", 0),
+            sync.get("ingredients_updated", 0),
+            sync.get("products_inserted", 0),
+        )
+    except Exception as exc:
+        logger.warning("[Canlı Market Güncellemesi] Başlangıç senkronizasyonu atlandı: %s", exc)
 
 
 def initialize_database_and_models() -> None:
@@ -49,6 +73,13 @@ def initialize_database_and_models() -> None:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     initialize_database_and_models()
+    # Pytest koşusu dışında sunucu her açıldığında canlı market fiyatlarını otomatik güncelle
+    if not os.environ.get("PYTEST_CURRENT_TEST"):
+        threading.Thread(
+            target=_refresh_live_market_prices_async,
+            name="live-market-price-sync",
+            daemon=True,
+        ).start()
     yield
 
 

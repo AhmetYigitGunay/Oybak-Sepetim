@@ -1,10 +1,10 @@
-"""Ahmet Yiğit Günay — E-Market Fiyat Botları (Canlı MarketFiyatı API: Migros, A101, CarrefourSA, BİM, ŞOK, Tarım Kredi, Hakmar + Çevrimdışı Yedek)"""
+"""Ahmet Yiğit Günay — Canlı E-Market Fiyat İstemcisi (Resmi MarketFiyatı API: Migros, A101, CarrefourSA, BİM, ŞOK, Tarım Kredi, Hakmar)"""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import re
 from typing import Dict, List, Optional, Tuple
-from bs4 import BeautifulSoup
 import httpx
 
 MARKETFIYATI_SEARCH_URL = "https://api.marketfiyati.org.tr/api/v2/search"
@@ -19,7 +19,7 @@ MARKET_INFO_MAP: Dict[str, Tuple[str, str, str]] = {
     "hakmar": ("Hakmar Express", "https://www.hakmarexpress.com.tr", "🟤"),
 }
 
-# Kısa veya çok anlamlı malzeme adları için daha isabetli arama sorguları
+# Kısa veya çok anlamlı malzeme adları için daha isabetli API arama sorguları
 LIVE_SEARCH_QUERIES: Dict[str, str] = {
     "Su": "su 1.5 lt",
     "Tuz": "sofra tuzu 750 g",
@@ -69,98 +69,11 @@ LIVE_SEARCH_QUERIES: Dict[str, str] = {
     "Konserve Mısır": "konserve mısır",
 }
 
-SAMPLE_MIGROS_HTML = """
-<div class="product-list">
-  <article class="product-card" data-market="Migros Sanal Market">
-    <h3 class="product-name">Pınar Tam Yağlı Süt 1 L</h3>
-    <span class="product-price">39,50 TL</span>
-    <span class="product-unit">1 L</span>
-  </article>
-  <article class="product-card" data-market="Migros Sanal Market">
-    <h3 class="product-name">Filiz Burgu Makarna 500 g</h3>
-    <span class="product-price">23,90 TL</span>
-    <span class="product-unit">500 g</span>
-  </article>
-  <article class="product-card" data-market="Migros Sanal Market">
-    <h3 class="product-name">Keskinoğlu Orta Boy Yumurta 15'li</h3>
-    <span class="product-price">79,50 TL</span>
-    <span class="product-unit">15 adet</span>
-  </article>
-  <article class="product-card" data-market="Migros Sanal Market">
-    <h3 class="product-name">Tat Domates Salçası 830 g</h3>
-    <span class="product-price">58,90 TL</span>
-    <span class="product-unit">830 g</span>
-  </article>
-</div>
-"""
-
-SAMPLE_A101_HTML = """
-<div class="products">
-  <div class="item-box">
-    <div class="name">Birşah Tam Yağlı Süt 1 L</div>
-    <div class="price">34,50 ₺</div>
-    <div class="size">1 L</div>
-  </div>
-  <div class="item-box">
-    <div class="name">Oba Spagetti Makarna 500 g</div>
-    <div class="price">19,75 ₺</div>
-    <div class="size">500 g</div>
-  </div>
-  <div class="item-box">
-    <div class="name">Öncü Domates Salçası 830 g</div>
-    <div class="price">52,50 ₺</div>
-    <div class="size">830 g</div>
-  </div>
-  <div class="item-box">
-    <div class="name">Banvit Piliç Bonfile Göğüs 500 g</div>
-    <div class="price">94,00 ₺</div>
-    <div class="size">500 g</div>
-  </div>
-</div>
-"""
-
-
-def _clean_price(price_str: str) -> float:
-    cleaned = price_str.replace("TL", "").replace("₺", "").strip().replace(".", "").replace(",", ".")
-    return float(cleaned)
-
-
-def parse_migros_html(html: str) -> List[Dict[str, object]]:
-    soup = BeautifulSoup(html, "html.parser")
-    now = datetime.now(timezone.utc).isoformat()
-    items: List[Dict[str, object]] = []
-    for card in soup.select(".product-card"):
-        name_el = card.select_one(".product-name")
-        price_el = card.select_one(".product-price")
-        unit_el = card.select_one(".product-unit")
-        if name_el and price_el:
-            items.append({
-                "market": "Migros Sanal Market",
-                "raw_name": name_el.get_text(strip=True),
-                "price": _clean_price(price_el.get_text(strip=True)),
-                "unit_size": unit_el.get_text(strip=True) if unit_el else "",
-                "scraped_at": now,
-            })
-    return items
-
-
-def parse_a101_html(html: str) -> List[Dict[str, object]]:
-    soup = BeautifulSoup(html, "html.parser")
-    now = datetime.now(timezone.utc).isoformat()
-    items: List[Dict[str, object]] = []
-    for box in soup.select(".item-box"):
-        name_el = box.select_one(".name")
-        price_el = box.select_one(".price")
-        size_el = box.select_one(".size")
-        if name_el and price_el:
-            items.append({
-                "market": "A101 Kapıda",
-                "raw_name": name_el.get_text(strip=True),
-                "price": _clean_price(price_el.get_text(strip=True)),
-                "unit_size": size_el.get_text(strip=True) if size_el else "",
-                "scraped_at": now,
-            })
-    return items
+EXCLUDE_WORDS = (
+    "harc", "bulyon", "cips", "kraker", "biskuvi", "gofret", "kek ",
+    "bebek", "kedi", "kopek", "sabun", "sampuan", "deterjan", "corba",
+    "dondurma", "sakiz", "sekerleme", "aroma", "esans", "tozu",
+)
 
 
 def _normalize_market_display(market_key: str) -> str:
@@ -181,17 +94,90 @@ def _parse_unit_price_unit(unit_price_str: str, default_unit: str = "kg") -> str
     return default_unit
 
 
+def _fetch_single_ingredient(
+    client: httpx.Client,
+    ing_name: str,
+    page_size: int,
+    now_iso: str,
+) -> List[Dict[str, object]]:
+    query = LIVE_SEARCH_QUERIES.get(ing_name, ing_name)
+    try:
+        resp = client.post(
+            MARKETFIYATI_SEARCH_URL,
+            json={"keywords": query, "pages": 0, "size": page_size},
+        )
+        if resp.status_code != 200:
+            return []
+        content = (resp.json() or {}).get("content") or []
+    except Exception:
+        return []
+
+    ing_lower = ing_name.lower()
+    candidates_by_market: Dict[str, List[Dict[str, object]]] = {}
+
+    for rank_idx, prod in enumerate(content):
+        title = str(prod.get("title") or "").strip()
+        if not title:
+            continue
+        t_low = title.lower()
+        if any(ew in t_low for ew in EXCLUDE_WORDS if ew.strip() not in ing_lower):
+            continue
+        vol = str(prod.get("refinedVolumeOrWeight") or "").strip()
+        depots = prod.get("productDepotInfoList") or []
+        for dep in depots:
+            price = dep.get("price")
+            if not isinstance(price, (int, float)) or price <= 0:
+                continue
+            mkt_key = str(dep.get("marketAdi") or "").strip().lower()
+            if not mkt_key:
+                continue
+            mkt_display = _normalize_market_display(mkt_key)
+            unit_price_val = dep.get("unitPriceValue")
+            unit_price_str = str(dep.get("unitPrice") or "")
+            norm_unit = _parse_unit_price_unit(unit_price_str)
+
+            if not vol:
+                m = re.search(r"(\d+(?:[.,]\d+)?\s*(?:kg|g|gr|l|lt|ml|adet|li|'li))", title, re.IGNORECASE)
+                vol_clean = m.group(1) if m else "1 adet"
+            else:
+                vol_clean = vol
+
+            cand = {
+                "ingredient_name": ing_name,
+                "market_key": mkt_key,
+                "market": mkt_display,
+                "raw_name": title,
+                "price": round(float(price), 2),
+                "unit_size": vol_clean,
+                "normalized_unit_price": round(float(unit_price_val), 2)
+                if isinstance(unit_price_val, (int, float)) and unit_price_val > 0
+                else None,
+                "normalized_unit": norm_unit,
+                "scraped_at": now_iso,
+                "_rank": rank_idx,
+            }
+            candidates_by_market.setdefault(mkt_display, []).append(cand)
+
+    selected: List[Dict[str, object]] = []
+    for cands in candidates_by_market.values():
+        best = min(cands, key=lambda c: (int(c["_rank"]), float(c["price"])))
+        best.pop("_rank", None)
+        selected.append(best)
+    return selected
+
+
 def fetch_live_market_prices(
     ingredient_names: Optional[List[str]] = None,
     page_size: int = 12,
+    max_workers: int = 6,
 ) -> List[Dict[str, object]]:
     """
     Resmi açık veri kaynağı MarketFiyatı API (api.marketfiyati.org.tr) üzerinden
-    Migros, A101, CarrefourSA, BİM, ŞOK, Tarım Kredi ve Hakmar canlı fiyatlarını çeker.
-    Her malzeme için her marketteki en uygun canlı teklifi döndürür.
+    Migros, A101, CarrefourSA, BİM, ŞOK, Tarım Kredi ve Hakmar canlı fiyatlarını
+    paralel olarak çeker.
     """
     names = ingredient_names or list(LIVE_SEARCH_QUERIES.keys())
-    now = datetime.now(timezone.utc).isoformat()
+    now_iso = datetime.now(timezone.utc).isoformat()
     results: List[Dict[str, object]] = []
 
     headers = {
@@ -201,99 +187,22 @@ def fetch_live_market_prices(
     }
 
     with httpx.Client(timeout=12.0, follow_redirects=True, headers=headers) as client:
-        for ing_name in names:
-            query = LIVE_SEARCH_QUERIES.get(ing_name, ing_name)
-            try:
-                resp = client.post(
-                    MARKETFIYATI_SEARCH_URL,
-                    json={"keywords": query, "pages": 0, "size": page_size},
-                )
-                if resp.status_code != 200:
+        with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(names)))) as pool:
+            futures = [
+                pool.submit(_fetch_single_ingredient, client, name, page_size, now_iso)
+                for name in names
+            ]
+            for fut in as_completed(futures):
+                try:
+                    results.extend(fut.result())
+                except Exception:
                     continue
-                payload = resp.json()
-                content = payload.get("content") or []
-            except Exception:
-                continue
-
-            # İlgisiz ürünleri (baharat harcı, cips, bebek maması, deterjan vb.) ele
-            exclude_words = (
-                "harc", "bulyon", "cips", "kraker", "biskuvi", "gofret", "kek ",
-                "bebek", "kedi", "kopek", "sabun", "sampuan", "deterjan", "corba",
-                "dondurma", "sakiz", "sekerleme", "aroma", "esans", "tozu",
-            )
-            ing_lower = ing_name.lower()
-
-            # Her market için bu malzemedeki en alakalı ve makul canlı teklifleri topla
-            candidates_by_market: Dict[str, List[Dict[str, object]]] = {}
-            for rank_idx, prod in enumerate(content):
-                title = str(prod.get("title") or "").strip()
-                if not title:
-                    continue
-                t_low = title.lower()
-                if any(ew in t_low for ew in exclude_words if ew.strip() not in ing_lower):
-                    continue
-                vol = str(prod.get("refinedVolumeOrWeight") or "").strip()
-                depots = prod.get("productDepotInfoList") or []
-                for dep in depots:
-                    price = dep.get("price")
-                    if not isinstance(price, (int, float)) or price <= 0:
-                        continue
-                    mkt_key = str(dep.get("marketAdi") or "").strip().lower()
-                    if not mkt_key:
-                        continue
-                    mkt_display = _normalize_market_display(mkt_key)
-                    unit_price_val = dep.get("unitPriceValue")
-                    unit_price_str = str(dep.get("unitPrice") or "")
-                    norm_unit = _parse_unit_price_unit(unit_price_str)
-
-                    if not vol:
-                        m = re.search(r"(\d+(?:[.,]\d+)?\s*(?:kg|g|gr|l|lt|ml|adet|li|'li))", title, re.IGNORECASE)
-                        vol_clean = m.group(1) if m else "1 adet"
-                    else:
-                        vol_clean = vol
-
-                    cand = {
-                        "ingredient_name": ing_name,
-                        "market_key": mkt_key,
-                        "market": mkt_display,
-                        "raw_name": title,
-                        "price": round(float(price), 2),
-                        "unit_size": vol_clean,
-                        "normalized_unit_price": round(float(unit_price_val), 2)
-                        if isinstance(unit_price_val, (int, float)) and unit_price_val > 0
-                        else None,
-                        "normalized_unit": norm_unit,
-                        "scraped_at": now,
-                        "_rank": rank_idx,
-                    }
-                    candidates_by_market.setdefault(mkt_display, []).append(cand)
-
-            # Her markette arama alaka sırası en yüksek (ilk eşleşen) ürünü seç
-            for mkt_display, cands in candidates_by_market.items():
-                best = min(cands, key=lambda c: (int(c["_rank"]), float(c["price"])))
-                best.pop("_rank", None)
-                results.append(best)
 
     return results
 
 
 def collect_all_market_prices(
-    live_fetch: bool = False,
     ingredient_names: Optional[List[str]] = None,
 ) -> List[Dict[str, object]]:
-    """
-    Market fiyat verilerini toplar.
-    - live_fetch=True: MarketFiyatı API üzerinden tüm zincir marketlerin canlı fiyatlarını çeker.
-    - live_fetch=False (veya ağ erişimi yoksa): yerleşik çevrimdışı HTML yedeğini kullanır.
-    """
-    results: List[Dict[str, object]] = []
-    if live_fetch:
-        try:
-            results = fetch_live_market_prices(ingredient_names=ingredient_names)
-        except Exception:
-            results = []
-
-    if not results:
-        results.extend(parse_migros_html(SAMPLE_MIGROS_HTML))
-        results.extend(parse_a101_html(SAMPLE_A101_HTML))
-    return results
+    """Tüm zincir marketlerin güncel fiyatlarını doğrudan canlı MarketFiyatı API'sinden toplar."""
+    return fetch_live_market_prices(ingredient_names=ingredient_names)

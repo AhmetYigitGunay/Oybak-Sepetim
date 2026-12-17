@@ -88,10 +88,13 @@ def test_ahmet_market_search_price_detail_budget_and_etl(client):
     assert b_ok.status_code == 200
     assert b_ok.json()["within_budget"] is True
 
-    # 4. ETL veri hattı (bot + temizleme + rapidfuzz eşleştirme)
-    etl_res = run_etl_pipeline()
-    assert etl_res["scraped_count"] >= 8
-    assert etl_res["matched_count"] >= 5
+    # 4. Canlı MarketFiyatı API ETL veri hattı (3 örnek malzeme ile hızlı canlı doğrulama)
+    etl_res = run_etl_pipeline(
+        save_to_db=False,
+        ingredient_names=["Süt", "Makarna", "Domates Salçası"],
+    )
+    assert etl_res["scraped_count"] >= 3
+    assert etl_res["matched_count"] >= 3
 
 
 def test_aliefe_recommendations_mode1_mode2_and_feedback(client):
